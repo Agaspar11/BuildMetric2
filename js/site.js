@@ -1,0 +1,107 @@
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// Menu
+const burger=$('.burger'),root=document.documentElement;
+const menu=o=>{root.classList.toggle('nav-open',o);burger.setAttribute('aria-expanded',o)};
+burger.onclick=()=>menu(!root.classList.contains('nav-open'));
+const sub=$('.sub'),sb=$('button',sub);
+const drop=o=>{sub.classList.toggle('open',o);sb.setAttribute('aria-expanded',o)};
+sb.onclick=()=>drop(!sub.classList.contains('open'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){drop(false);menu(false)}});
+document.addEventListener('click',e=>{const a=e.target.closest('#nav a');if(a||!sub.contains(e.target))drop(false);if(a)menu(false)});
+
+// Hero: each word brings up its photo. Stops for good once someone picks one.
+const words=$$('.wd button'),slides=$$('.scn');let at=0,timer;
+const show=i=>{at=i;words.forEach((w,j)=>w.setAttribute('aria-pressed',j===i));slides.forEach((s,j)=>s.classList.toggle('on',j===i))};
+words.forEach((w,i)=>w.onclick=()=>{clearInterval(timer);show(i)});
+if(!calm&&words.length)timer=setInterval(()=>{if(!document.hidden)show((at+1)%words.length)},5000);
+
+// Video
+if($('.play'))$('.play').onclick=e=>{e.preventDefault();const v=$('.vid video');$('#intro-video').scrollIntoView({behavior:calm?'auto':'smooth'});v.play().catch(()=>{})};
+
+// Plotted cells: the logo arrow on the node grid, one amber
+if($('.cells'))$('.cells').innerHTML=[[1,0],[2,0],[3,0],[3,1],[3,2],[2,1,'#ffa800'],[1,2,'#fff'],[0,1,'rgb(45 226 210/.35)']]
+ .map(([x,y,c])=>`<i style="left:${x*120+16}px;top:${y*120+16}px${c?`;background:${c}`:''}"></i>`).join('');
+
+// Motion: each kind of element gets its own move, played the moment it comes on screen
+if(!calm&&'IntersectionObserver'in window){
+ root.classList.add('mo');
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){io.unobserve(e.target);e.target.classList.add('seen')}}),{rootMargin:'0px 0px -4% 0px'});
+ for(const [fx,sel] of Object.entries({
+  up:'main h2,.mega,.head .txt,.big1,.sub2,.grow li,.wy .qa,.faq .qa,.acc li,.clients li',
+  card:'.pack,.cities li,.duo article,.six article,.who4 article,.four article,.guar ol>li,.steps li,.card,.inc li,.svc6 li,.case,.card2,.map,.posts article,.ig li,.form,.vid',
+  wipe:'.mosaic .sk>img,.two .sk>img,.stick img,.wy>img,.faq .wrap img,.office>img,.grow .sk>img',
+  side:'.rail',ink:'.big',cells:'.gl,.cells'
+ }))$$(sel).forEach(el=>{el.dataset.fx=fx;io.observe(el)});
+}
+
+// Rolling figures. Without script (or with reduced motion) the plain number stays.
+if(!calm&&'IntersectionObserver'in window){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
+  $$('.dg span',e.target).forEach((s,i)=>{s.style.transform=`translateY(-${s.dataset.d}em)`})}),{threshold:.4});
+ $$('.stats .num,.strip .num').forEach(n=>{const em=($('em',n)?.textContent?$('em',n).outerHTML:''),t=n.dataset.n;
+  n.setAttribute('role','img');n.setAttribute('aria-label',n.textContent);
+  n.innerHTML=[...t].map(c=>/\d/.test(c)?`<span class="dg"><span data-d="${c}">${[...'0123456789'].map(d=>`<b>${d}</b>`).join('')}</span></span>`:`<span>${c}</span>`).join('')+em;
+  io.observe(n)});
+}
+
+// Sideways card rows: move on by themselves in an endless loop. Hover, focus, touch or the pause button holds them.
+$$('.rail').forEach(rail=>{
+ const ctl=$('.ctl',rail.closest('section')),[prev,next]=$$('button',ctl),set=[...rail.children],n=set.length;
+ for(let c=Math.ceil(3000/(n*300));c>0;c--)set.forEach(li=>{const k=li.cloneNode(true);k.setAttribute('aria-hidden','true');$$('a',k).forEach(a=>a.tabIndex=-1);rail.append(k)});
+ rail.classList.toggle('pair',n<3);
+ const loop=()=>rail.children[n].offsetLeft-set[0].offsetLeft;
+ const jump=x=>rail.scrollTo({left:x,behavior:'instant'});
+ const go=d=>{const w=loop(),x=rail.scrollLeft;if(d>0&&x>=w-4)jump(x-w);if(d<0&&x<4)jump(x+w);
+  rail.scrollBy({left:d*(set[1].offsetLeft-set[0].offsetLeft),behavior:calm?'auto':'smooth'})};
+ let still=0,off=false,seen=false;const wait=()=>still=Date.now()+8000;
+ prev.onclick=()=>{wait();go(-1)};next.onclick=()=>{wait();go(1)};
+ rail.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d&&e.target===rail){e.preventDefault();wait();go(d)}};
+ for(const t of ['touchstart','wheel'])rail.addEventListener(t,wait,{passive:true});
+ if(calm||!('IntersectionObserver'in window))return;
+ const b=document.createElement('button');b.type='button';b.className='hold';
+ const face=()=>{b.setAttribute('aria-label',off?'Start moving':'Stop moving');b.innerHTML=`<svg viewBox="0 0 16 16"><path d="${off?'M5 3v10l8-5z':'M5.5 3.5v9M10.5 3.5v9'}"/></svg>`};
+ b.onclick=()=>{off=!off;still=0;face()};face();prev.after(b);
+ new IntersectionObserver(es=>{seen=es.at(-1).isIntersecting},{threshold:.35}).observe(rail);
+ setInterval(()=>{if(seen&&!off&&!document.hidden&&Date.now()>still&&!rail.matches(':hover,:focus-within'))go(1)},4000);
+});
+
+// Accordions: the line runs left to right, then the next answer opens. Any click hands control to the reader for good.
+$$('.qa').forEach(qa=>{
+ const ds=$$('details',qa);
+ const size=()=>{const h=ds.map(d=>$('p',d).offsetHeight);qa.style.minHeight='';const own=parseFloat(getComputedStyle(qa).minHeight)||0,gap=parseFloat(getComputedStyle(qa).rowGap)||0;
+  qa.style.minHeight=Math.max(own,Math.ceil(ds.reduce((t,d)=>t+$('summary',d).offsetHeight+2+gap,-gap)+Math.max(...h)))+'px'};
+ size();document.fonts?.ready.then(size);let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;size()}});
+ if(calm||!('IntersectionObserver'in window))return;
+ qa.classList.add('auto','rest');
+ new IntersectionObserver(es=>qa.classList.toggle('rest',!es.at(-1).isIntersecting),{rootMargin:'-25% 0px -25% 0px'}).observe(qa);
+ qa.addEventListener('click',()=>qa.classList.remove('auto'));
+ qa.addEventListener('animationend',e=>{if(e.animationName!=='run')return;const i=ds.findIndex(d=>d.open);ds[(i+1)%ds.length].open=true});
+});
+
+// Map: loads when it is nearly on screen. If the host page blocks it, the address panel underneath stays.
+$$('[data-map]').forEach(m=>{
+ const put=()=>{const f=document.createElement('iframe');f.src=m.dataset.map;f.title='Map to the Build Metric office';f.referrerPolicy='no-referrer-when-downgrade';f.allowFullscreen=true;m.append(f)};
+ document.addEventListener('securitypolicyviolation',e=>{if(/^(frame|child|default)-src/.test(e.effectiveDirective))$('iframe',m)?.remove()});
+ if(!('IntersectionObserver'in window))return put();
+ const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();put()}},{rootMargin:'400px'});io.observe(m);
+});
+
+// Enquiry form: sends to the same HubSpot form the live site embeds
+const form=$('.form');
+if(form)form.onsubmit=async e=>{
+ e.preventDefault();const msg=$('.msg',form),b=$('button',form);
+ const say=(t,bad)=>{msg.textContent=t;msg.classList.toggle('bad',!!bad)};
+ if(!form.checkValidity()){say('Please fill in the required fields marked *.',true);form.reportValidity();return}
+ const fields=[...new FormData(form)].filter(([,v])=>v.trim()).map(([name,value])=>({objectTypeId:'0-1',name,value}));
+ const hutk=document.cookie.match(/hubspotutk=([^;]+)/)?.[1];
+ b.disabled=true;say('Sending…');
+ try{
+  const r=await fetch('https://api-ap1.hsforms.com/submissions/v3/integration/submit/443163223/c764edd4-3013-4301-842b-012dbed04b90',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields,context:{pageUri:location.href,pageName:document.title,...(hutk&&{hutk})}})});
+  if(!r.ok)throw 0;form.reset();say('Form submitted. Thank you, we’ll be in touch soon.');
+ }catch{say('Your enquiry didn’t send. Please call 1300 819 112 or email sales@buildmetric.com.au.',true)}
+ b.disabled=false;
+};
+}
