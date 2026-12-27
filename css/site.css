@@ -888,3 +888,7 @@ footer{margin-bottom:var(--in)}footer .wrap{padding-top:var(--pad)}
 #main .time .head{margin-top:.35em}
 #main .time .txt{max-width:46em}#main .time .txt p{text-wrap:balance;letter-spacing:normal}
 @media(max-width:345px){#main .time .mega{letter-spacing:-.062em;white-space:nowrap}}
+
+/* buttons: as wide as their label, same height, padding and gap everywhere */
+.btn:not(.tel),.ht .btn:not(.tel),.packs .btn:not(.tel),.intro .btn:not(.tel){width:fit-content;max-width:100%;gap:18px;justify-content:flex-start;justify-self:start}
+@media(max-width:375px){.btn:not(.tel),.ht .btn:not(.tel){height:auto;gap:12px;padding-left:16px;font-size:15px}}
