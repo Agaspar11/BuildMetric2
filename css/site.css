@@ -858,3 +858,25 @@ footer{margin-bottom:var(--in)}footer .wrap{padding-top:var(--pad)}
 .merge.solo{width:var(--panel)}
 .scn .tone::after{content:"";position:absolute;inset:0;background:linear-gradient(#b9ccd5,#cddae0 35%,#fff 70%);mix-blend-mode:multiply}
 .hx:has(.tone) .scene::before{clip-path:polygon(0 100%,50% 54%,50% 100%)}.hx:has(.tone) .scene::after{display:none}
+
+/* homepage hero: Ink panel, full-height photo with an Aqua edge, logo cells, Aqua bar */
+.hx.lux{background:var(--ink);color:var(--white);border-radius:16px 16px var(--R) var(--R);min-height:clamp(640px,57vw,860px)}
+.lux.grid::before{opacity:.3}
+.lux .ht>p:not(.lab){color:var(--onink)}
+.lux .wd button{color:var(--white);opacity:.42}.lux .wd button[aria-pressed=true],.lux .wd button:hover{opacity:1}
+.lux .scn .sk{inset:-6px -13% -10% 27%;border:0;border-left:10px solid var(--ink)}
+.hx.lux .scene::before{display:none}
+.hx.lux .scene::after{display:block;inset:-6px auto -10% 23%;width:40%;clip-path:none;background:var(--aqua);border-radius:var(--R);transform:skewX(calc(-1*var(--sk)))}
+.px{position:absolute;z-index:2;width:clamp(150px,15vw,232px);height:auto;left:3.5%;bottom:clamp(96px,9vw,138px)}
+.px .a{fill:var(--aqua)}.px .w{fill:var(--white)}.px .m{fill:var(--amber)}.px .d{fill:#16404a}
+.merge.solo,.merge.solo .tick{background:var(--aqua);color:var(--ink)}.merge.solo .tick svg{fill:var(--ink)}
+@media(max-width:1080px){
+.hx.lux{min-height:0}.lux .scene{margin-top:36px}
+.lux .scn .sk{inset:0 -13% -10% 20%}.hx.lux .scene::after{inset:0 auto -10% 16%}
+.px{width:clamp(92px,18vw,170px);left:1%;bottom:clamp(64px,11vw,96px)}
+}
+.hx.lux{border-top:12px solid var(--ink)}
+#main .lux .ht .lab{color:var(--white)}
+.px{overflow:visible}.px rect{stroke:var(--ink);stroke-width:2;paint-order:stroke}
+@media(min-width:1081px){#main .lux .ht>p:not(.lab){max-width:min(33em,36.5vw)}}
+@media(min-width:1081px) and (max-height:860px){.hx.lux{min-height:max(560px,calc(100vh - 80px));padding-top:calc(var(--hh) + 14px)}.lux .wd{font-size:clamp(56px,min(7.7vw,12.4vh),114px)}.lux .ht .lab{margin-bottom:12px}.lux .ht .wd+p{margin-top:20px}.lux .ht .acts{margin-top:20px}}
