@@ -879,5 +879,5 @@ footer{margin-bottom:var(--in)}footer .wrap{padding-top:var(--pad)}
 }
 @media(max-width:760px){.hx.full-bg{padding-top:300px;padding-bottom:92px}.full-bg .scene{height:430px}.hx.full-bg .scene::after{background:linear-gradient(180deg,#05121f1a 34%,#05121f 98%)}}
 @media(max-height:500px) and (min-width:600px) and (max-width:1080px){.hx.full-bg{padding-top:92px}.full-bg .ht{width:56%}.full-bg .wd{font-size:8vw}.full-bg .scene{height:100%}.full-bg .scn .sk{left:40%}.hx.full-bg .scene::after{background:linear-gradient(90deg,#05121f 40%,#05121fb8 58%,#05121f4d)}}
-/* Takeoffs photo: longer fade, so the dark monitor edge on its left melts into the Ink */
-@media(min-width:1081px){.full-bg .scn:nth-child(2)::after{content:"";position:absolute;inset:0;background:linear-gradient(95deg,#05121f 36%,#05121ff2 41%,#05121fbf 45%,#05121f73 50%,#05121f2e 57%,#05121f00 66%)}}
+/* all three photos share one long fade into the Ink; the excavator sits further right to stay clear of it */
+@media(min-width:1081px){.full-bg .scn:first-child .sk{left:34%}.full-bg .scn:first-child .sk>img{object-position:20% 45%}.full-bg .scn::after{content:"";position:absolute;inset:0;background:linear-gradient(95deg,#05121f 36%,#05121ff2 41%,#05121fbf 45%,#05121f73 50%,#05121f2e 57%,#05121f00 66%)}}
