@@ -86,16 +86,12 @@ $$('.rail').forEach(rail=>{
  setInterval(()=>{if(seen&&!off&&!document.hidden&&Date.now()>still&&!rail.matches(':hover,:focus-within'))go(1)},4000);
 });
 
-// Accordions: the line runs left to right, then the next answer opens. Any click hands control to the reader for good.
+// Accordions: the line runs left to right, then the next answer opens. A click opens that answer and its line starts from the beginning.
 $$('.qa').forEach(qa=>{
  const ds=$$('details',qa);
- const size=()=>{const h=ds.map(d=>$('p',d).offsetHeight);qa.style.minHeight='';const own=parseFloat(getComputedStyle(qa).minHeight)||0,gap=parseFloat(getComputedStyle(qa).rowGap)||0;
-  qa.style.minHeight=Math.max(own,Math.ceil(ds.reduce((t,d)=>t+$('summary',d).offsetHeight+2+gap,-gap)+Math.max(...h)))+'px'};
- size();document.fonts?.ready.then(size);let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;size()}});
  if(calm||!('IntersectionObserver'in window))return;
  qa.classList.add('auto','rest');
  new IntersectionObserver(es=>qa.classList.toggle('rest',!es.at(-1).isIntersecting),{rootMargin:'-25% 0px -25% 0px'}).observe(qa);
- qa.addEventListener('click',()=>qa.classList.remove('auto'));
  qa.addEventListener('animationend',e=>{if(e.animationName!=='run')return;const i=ds.findIndex(d=>d.open);ds[(i+1)%ds.length].open=true});
 });
 

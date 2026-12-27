@@ -916,3 +916,16 @@ footer{margin-bottom:var(--in)}footer .wrap{padding-top:var(--pad)}
 .stack .card:nth-child(n){background:var(--ink);color:var(--white)}
 #main .stack .card p{color:var(--onink)}
 .stack .card .gl{background:#16293a}
+
+/* accordions: each answer is only as tall as its text; the line runs 15s and keeps running after a click */
+.faq .qa{min-height:0}
+.qa details[open]{flex-grow:0}
+.qa.auto [open]>summary::after{animation-duration:15s}
+.qa.auto:is(:hover,:focus-within):not(.rest) summary::after{animation-play-state:running}
+.qa.auto:has(:focus-visible):not(.rest) summary::after{animation-play-state:paused}
+@media(min-width:1081px){.wy>img{height:0;min-height:100%}}
+@media(prefers-reduced-motion:no-preference){
+.qa{interpolate-size:allow-keywords}
+.qa details::details-content{height:0;overflow:clip;transition:height .35s cubic-bezier(.2,.8,.2,1),content-visibility .35s allow-discrete}
+.qa details[open]::details-content{height:auto}
+}
