@@ -853,30 +853,3 @@ footer{margin-bottom:var(--in)}footer .wrap{padding-top:var(--pad)}
 @media(min-width:761px){.grow .pho .sk{margin-right:13%}}
 .grow .pho .sk>img{inset:0 -30%;width:160%}
 @media(max-width:760px){.grow .pho .sk{margin-right:8%}.merge .strip ul{align-items:start}#main .merge .strip p:not(.num){font-size:15px;line-height:1.35}}
-
-/* ==========================================================
-   ONE GRID: every box shares the same outer edge (--panel), every section's
-   content the same inner margin (--gut), the same top and bottom space (--pad),
-   the same space under headings (--gap) and between cards (--g)
-   ========================================================== */
-.top .wrap{padding-inline:var(--gut)}
-.merge{width:var(--panel)}
-.merge .strip ul{padding-inline:var(--gut)}
-.time .mega,.time .head{--m:calc(100cqw/6.62)}
-.vid{margin-top:var(--gap)}
-#main .ig ul{margin-top:var(--gap)}
-#main :is(.posts,.ig ul,.mosaic,.rail,.stack,.qa){gap:var(--g)}
-#main .qa{gap:12px}
-main .ig+.acc.acc,main .acc.acc{padding-block:var(--pad)}
-#main .ig .igh{margin:0}#main .ig{padding-top:var(--pad)}
-@media(max-width:430px){.burger{margin-right:-8px}}
-@media(max-width:360px){.logo img{width:120px}.btn.tel{padding-inline:7px;font-size:13px}}
-/* pale sky toned down so this panel has the same clear edge as the other two */
-.tone::after{content:"";position:absolute;inset:0;background:linear-gradient(#b9ccd5,#cddae0 35%,#fff 70%);mix-blend-mode:multiply}
-.scene::before{clip-path:polygon(0 100%,50% 54%,50% 100%)}.scene::after{display:none}
-/* sliding cards: whole cards only, inside the section margins */
-.rail,.rail.svc{--n:3;--edge:0px;margin-inline:var(--gut);padding-inline:0}
-#main .rail>li,#main .rail.pair>li{flex:0 0 calc((100% - (var(--n) - 1)*var(--g))/var(--n))}
-.rail.pair{--n:2}
-@media(max-width:1080px){.rail,.rail.svc{--n:2}}
-@media(max-width:700px){.rail,.rail.svc,.rail.pair{--n:1}}
