@@ -906,12 +906,13 @@ footer{margin-bottom:var(--in)}footer .wrap{padding-top:var(--pad)}
 /* every dark section shows its grid as faintly as the footer */
 .grid::before,.strip.grid::before,.enq.grid::before,footer.grid::before{opacity:.22}
 
-/* We Help Australian Builders Grow: heading, description, then button, all centred */
+/* We Help Australian Builders Grow: centred heading and description, photo beside the list, button centred below both */
 .grow .wrap>div:first-child{display:flex;flex-direction:column;align-items:center;text-align:center}
 .grow .wrap>div:first-child .lab{justify-content:center}
 .grow .wrap>div:first-child h2{max-width:none}
 #main .grow .wrap>div:first-child>p:not(.lab){max-width:46em;margin:20px 0 0;text-wrap:balance}
-#main .grow .wrap>div:first-child .btn{align-self:center;margin:28px 0 0}
+#main .grow .wrap>.btn{grid-column:1/-1;justify-self:center;margin:0}
+@media(max-width:760px){#main .grow .wrap>.btn{display:flex;width:fit-content;margin:32px auto 0}}
 /* Built For Australian Contractors: every card in the same Ink as Faster Turnaround */
 .stack .card:nth-child(n){background:var(--ink);color:var(--white)}
 #main .stack .card p{color:var(--onink)}
