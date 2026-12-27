@@ -892,3 +892,14 @@ footer{margin-bottom:var(--in)}footer .wrap{padding-top:var(--pad)}
 /* buttons: as wide as their label, same height, padding and gap everywhere */
 .btn:not(.tel),.ht .btn:not(.tel),.packs .btn:not(.tel),.intro .btn:not(.tel){width:fit-content;max-width:100%;gap:18px;justify-content:flex-start;justify-self:start}
 @media(max-width:375px){.btn:not(.tel),.ht .btn:not(.tel){height:auto;gap:12px;padding-left:16px;font-size:15px}}
+
+/* grid backgrounds: whole square boxes edge to edge (size set per section in site.js) */
+.grid::before{background-size:var(--gx,120px) var(--gy,120px)}
+/* number rows: centred, evenly spaced, the same on every page */
+.stats .lab{justify-content:center}.stats h2{max-width:none;text-align:center}
+.stats li{text-align:center}.stats .num{justify-content:center}
+.stats li>p:not(.num,.st){max-width:15em;margin-inline:auto;text-wrap:balance}
+.stats .dv{width:1px;align-self:stretch;background:#ffffff33}
+@media(min-width:1081px){#main .stats ul{display:flex;justify-content:space-between;gap:20px}.stats li+li:not(.dv){border-left:0;padding-left:0}.stats li.dv{border:0;padding:0}.stats .st{white-space:nowrap}}
+@media(max-width:1080px){.stats .dv{display:none}#main .stats ul{gap:clamp(32px,6vw,52px) 16px}.stats li:first-child,.stats li:last-child{grid-column:auto}.stats .num{font-size:clamp(30px,10.4vw,84px)}}
+@media(max-width:760px){.stats .cells{transform:scale(.18)}}

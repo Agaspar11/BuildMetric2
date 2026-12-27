@@ -25,6 +25,19 @@ if($('.play'))$('.play').onclick=e=>{e.preventDefault();const v=$('.vid video');
 if($('.cells'))$('.cells').innerHTML=[[1,0],[2,0],[3,0],[3,1],[3,2],[2,1,'#ffa800'],[1,2,'#fff'],[0,1,'rgb(45 226 210/.35)']]
  .map(([x,y,c])=>`<i style="left:${x*120+16}px;top:${y*120+16}px${c?`;background:${c}`:''}"></i>`).join('');
 
+// Grid backgrounds: pick the box size that fills each dark section with whole, square boxes
+const fitGrid=el=>{
+ const w=el.offsetWidth,h=el.offsetHeight;if(!w||!h)return;
+ const goal=Math.min(100,Math.max(64,w/5));let best;
+ for(let c=Math.max(2,Math.floor(w/(goal*1.35)));c<=Math.ceil(w/(goal*.62));c++){
+  const x=w/c,r=Math.max(1,Math.round(h/x)),y=h/r,cost=Math.abs(y/x-1)*40+Math.abs(x/goal-1);
+  if(!best||cost<best[0])best=[cost,x,y];
+ }
+ el.style.setProperty('--gx',best[1]+'px');el.style.setProperty('--gy',best[2]+'px');
+};
+const gridRO='ResizeObserver'in window&&new ResizeObserver(es=>es.forEach(e=>fitGrid(e.target)));
+$$('.grid').forEach(el=>{fitGrid(el);if(gridRO)gridRO.observe(el)});
+
 // Motion: each kind of element gets its own move, played the moment it comes on screen
 if(!calm&&'IntersectionObserver'in window){
  root.classList.add('mo');
