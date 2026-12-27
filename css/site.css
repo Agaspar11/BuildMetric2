@@ -930,3 +930,10 @@ footer{margin-bottom:var(--in)}footer .wrap{padding-top:var(--pad)}
 .qa details::details-content{height:0;overflow:clip;transition:height .35s cubic-bezier(.2,.8,.2,1),content-visibility .35s allow-discrete}
 .qa details[open]::details-content{height:auto}
 }
+
+/* footer: every row, link or plain text, keeps the same gap as the Services list */
+footer{--row:5px}
+@media(max-width:760px){footer{--row:8px}}
+footer .fc li,footer .areas ul li,footer .areas div div:last-child li{padding-block:var(--row);break-inside:avoid}
+footer .fc li:has(>a),footer .areas ul li:has(>a),footer .areas div div:last-child li:has(>a){padding-block:0}
+footer li>a{padding-block:var(--row)}
