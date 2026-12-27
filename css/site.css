@@ -486,7 +486,7 @@ main{margin-top:-76px}
 @media(min-width:1081px){.full{padding-top:var(--hh)}}
 @media(max-width:1080px){
 .top{width:calc(100% - 20px)}.top .wrap{padding-inline:calc(var(--gut) - 10px)}
-#nav{inset:86px 10px 10px;border-radius:14px;background:#12222f;padding-top:8px;padding-inline:calc(var(--gut) - 10px)}
+#nav{inset:86px 10px 10px;border-radius:10px;background:#12222f;padding-top:8px;padding-inline:calc(var(--gut) - 10px)}
 .words{font-size:12.6vw}
 }
 @media(max-width:760px){
@@ -679,10 +679,10 @@ main{margin-top:-76px}
 /* ==========================================================
    CONTAINERS: rounded floating panels, merged bars, slanted photos
    ========================================================== */
-:root{--in:clamp(10px,1.4vw,20px);--panel:min(100% - 2*var(--in),1480px);--R:clamp(18px,1.8vw,26px);--r:16px;--sk:12deg;
+:root{--in:clamp(10px,1.4vw,20px);--panel:min(100% - 2*var(--in),1480px);--R:12px;--r:8px;--sk:12deg;
 --pad:clamp(52px,6.4vw,96px);--gap:clamp(30px,3.4vw,50px);--g:clamp(12px,1.3vw,20px);--edgec:#05121f1f}
-.top{width:var(--panel);border-radius:16px}
-.btn,.btn.tel{border-radius:10px}.ar{border-radius:7px}.pm{border-radius:8px}.ctl button{border-radius:10px}
+.top{width:var(--panel);border-radius:10px}
+.btn,.btn.tel{border-radius:8px}.ar{border-radius:5px}.pm{border-radius:6px}.ctl button{border-radius:8px}
 
 /* every coloured section is a panel; every white section lines up with it */
 #main>:is(.time,.std,.grow,.stats,.says,.faq,.inc,.fog,.ink,.why,.aq,.enq),footer{width:var(--panel);margin:var(--g) auto;border-radius:var(--R);overflow:clip}
@@ -748,7 +748,7 @@ footer{margin-bottom:var(--in)}footer .wrap{padding-top:var(--pad)}
 .mosaic .sk>img:nth-child(n){grid-area:auto;border-radius:0;width:144%;height:100%;object-position:50% 50%}
 
 /* cards: thin border, icon tile, one dark highlight */
-.gl{box-sizing:border-box;width:60px;height:60px;padding:14px;border-radius:14px;background:var(--fog);overflow:hidden}
+.gl{box-sizing:border-box;width:60px;height:60px;padding:14px;border-radius:8px;background:var(--fog);overflow:hidden}
 .four article,.guar ol>li,.steps li,.who4 article{border:1px solid var(--edgec);border-radius:var(--r);background:var(--white);overflow:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
 :is(.four article,.guar ol>li,.steps li,.who4 article,.card):hover{transform:translateY(-6px);box-shadow:0 26px 50px #05121f24}
 #main :is(.four,.guar ol,.steps,.who4){gap:var(--g)}
@@ -784,7 +784,7 @@ footer{margin-bottom:var(--in)}footer .wrap{padding-top:var(--pad)}
 
 /* accordions: each question is its own card */
 .qa{gap:10px}
-.qa details,.qa details:last-child{border:1px solid var(--edgec);border-radius:14px;background:var(--white);overflow:hidden}
+.qa details,.qa details:last-child{border:1px solid var(--edgec);border-radius:var(--r);background:var(--white);overflow:hidden}
 .qa summary{padding:18px clamp(16px,1.6vw,24px)}#main .qa p{padding:2px clamp(16px,1.6vw,24px) 22px;max-width:68ch}
 .qa.auto [open]>summary::after{top:auto;bottom:4px;left:clamp(16px,1.6vw,24px);right:clamp(16px,1.6vw,24px)}
 .why .qa.auto [open]>summary::after{background:var(--aqua)}
@@ -797,7 +797,7 @@ footer{margin-bottom:var(--in)}footer .wrap{padding-top:var(--pad)}
 #main .posts article{background:var(--white);border:1px solid var(--edgec)}#main .posts article>div{background:var(--white)}
 .igh{border:1px solid var(--edgec);border-radius:var(--r);padding:clamp(16px,1.6vw,24px)}
 .duo,.cities,.svc6,.office{gap:var(--g)}
-.svc6 img{background:var(--fog);border-radius:14px}
+.svc6 img{background:var(--fog);border-radius:var(--r)}
 .areas{border-radius:0}
 
 @media(max-width:1080px){
