@@ -25,18 +25,23 @@ if($('.play'))$('.play').onclick=e=>{e.preventDefault();const v=$('.vid video');
 if($('.cells'))$('.cells').innerHTML=[[1,0],[2,0],[3,0],[3,1],[3,2],[2,1,'#ffa800'],[1,2,'#fff'],[0,1,'rgb(45 226 210/.35)']]
  .map(([x,y,c])=>`<i style="left:${x*120+16}px;top:${y*120+16}px${c?`;background:${c}`:''}"></i>`).join('');
 
-// Grid backgrounds: pick the box size that fills each dark section with whole, square boxes
-const fitGrid=el=>{
- const w=el.offsetWidth,h=el.offsetHeight;if(!w||!h)return;
- const goal=Math.min(100,Math.max(64,w/5));let best;
- for(let c=Math.max(2,Math.floor(w/(goal*1.35)));c<=Math.ceil(w/(goal*.62));c++){
-  const x=w/c,r=Math.max(1,Math.round(h/x)),y=h/r,cost=Math.abs(y/x-1)*40+Math.abs(x/goal-1);
-  if(!best||cost<best[0])best=[cost,x,y];
+// Grid backgrounds: one box size for the whole page, chosen so every dark section holds whole, square boxes
+const grids=$$('.grid');
+const fitGrids=()=>{
+ const box=grids.map(el=>[el,el.offsetWidth,el.offsetHeight]).filter(([,w,h])=>w&&h);if(!box.length)return;
+ const wide=Math.max(...box.map(b=>b[1])),goal=Math.min(90,Math.max(56,wide/6));let best;
+ for(let c=Math.max(3,Math.floor(wide/(goal*1.4)));c<=Math.ceil(wide/(goal*.6));c++){
+  const size=wide/c;let off=0;
+  const fit=box.map(([el,w,h])=>{
+   const x=w/Math.max(1,Math.round(w/size)),y=h/Math.max(1,Math.round(h/size));
+   off=Math.max(off,Math.abs(x/size-1),Math.abs(y/size-1),Math.abs(x/y-1));return[el,x,y]});
+  const cost=off*20+Math.abs(size/goal-1)*.6;
+  if(!best||cost<best[0])best=[cost,fit];
  }
- el.style.setProperty('--gx',best[1]+'px');el.style.setProperty('--gy',best[2]+'px');
+ best[1].forEach(([el,x,y])=>{el.style.setProperty('--gx',x+'px');el.style.setProperty('--gy',y+'px')});
 };
-const gridRO='ResizeObserver'in window&&new ResizeObserver(es=>es.forEach(e=>fitGrid(e.target)));
-$$('.grid').forEach(el=>{fitGrid(el);if(gridRO)gridRO.observe(el)});
+fitGrids();
+if('ResizeObserver'in window){const ro=new ResizeObserver(fitGrids);grids.forEach(el=>ro.observe(el))}
 
 // Motion: each kind of element gets its own move, played the moment it comes on screen
 if(!calm&&'IntersectionObserver'in window){

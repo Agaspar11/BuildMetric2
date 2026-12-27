@@ -903,3 +903,5 @@ footer{margin-bottom:var(--in)}footer .wrap{padding-top:var(--pad)}
 @media(min-width:1081px){#main .stats ul{display:flex;justify-content:space-between;gap:20px}.stats li+li:not(.dv){border-left:0;padding-left:0}.stats li.dv{border:0;padding:0}.stats .st{white-space:nowrap}}
 @media(max-width:1080px){.stats .dv{display:none}#main .stats ul{gap:clamp(32px,6vw,52px) 16px}.stats li:first-child,.stats li:last-child{grid-column:auto}.stats .num{font-size:clamp(30px,10.4vw,84px)}}
 @media(max-width:760px){.stats .cells{transform:scale(.18)}}
+/* every dark section shows its grid as faintly as the footer */
+.grid::before,.strip.grid::before,.enq.grid::before,footer.grid::before{opacity:.22}
