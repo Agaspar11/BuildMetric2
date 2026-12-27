@@ -853,3 +853,8 @@ footer{margin-bottom:var(--in)}footer .wrap{padding-top:var(--pad)}
 @media(min-width:761px){.grow .pho .sk{margin-right:13%}}
 .grow .pho .sk>img{inset:0 -30%;width:160%}
 @media(max-width:760px){.grow .pho .sk{margin-right:8%}.merge .strip ul{align-items:start}#main .merge .strip p:not(.num){font-size:15px;line-height:1.35}}
+
+/* homepage hero: bar as wide as the hero, all three photos in the same slanted panel */
+.merge.solo{width:var(--panel)}
+.scn .tone::after{content:"";position:absolute;inset:0;background:linear-gradient(#b9ccd5,#cddae0 35%,#fff 70%);mix-blend-mode:multiply}
+.hx:has(.tone) .scene::before{clip-path:polygon(0 100%,50% 54%,50% 100%)}.hx:has(.tone) .scene::after{display:none}
