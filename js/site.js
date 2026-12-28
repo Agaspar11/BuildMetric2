@@ -25,20 +25,18 @@ if($('.play'))$('.play').onclick=e=>{e.preventDefault();const v=$('.vid video');
 if($('.cells'))$('.cells').innerHTML=[[1,0],[2,0],[3,0],[3,1],[3,2],[2,1,'#ffa800'],[1,2,'#fff'],[0,1,'rgb(45 226 210/.35)']]
  .map(([x,y,c])=>`<i style="left:${x*120+16}px;top:${y*120+16}px${c?`;background:${c}`:''}"></i>`).join('');
 
-// Grid backgrounds: one box size for the whole page, chosen so every dark section holds whole, square boxes
-const grids=$$('.grid');
+// Grid backgrounds: the footer, the same on every page, sets the box size; every other dark section matches it with whole, square boxes
+const grids=$$('.grid'),foot=$('footer.grid');let box=0,boxW=0;
+const fit=(w,h,size,lo,hi)=>{let best;
+ for(let c=Math.max(3,Math.floor(w/(size*hi)));c<=Math.ceil(w/(size*lo));c++){
+  const x=w/c,y=h/Math.max(1,Math.round(h/x)),cost=Math.abs(y/x-1)*4+Math.abs(x/size-1);
+  if(!best||cost<best[0])best=[cost,x,y]}
+ return best};
 const fitGrids=()=>{
- const box=grids.map(el=>[el,el.offsetWidth,el.offsetHeight]).filter(([,w,h])=>w&&h);if(!box.length)return;
- const wide=Math.max(...box.map(b=>b[1])),goal=Math.min(90,Math.max(56,wide/6));let best;
- for(let c=Math.max(3,Math.floor(wide/(goal*1.4)));c<=Math.ceil(wide/(goal*.6));c++){
-  const size=wide/c;let off=0;
-  const fit=box.map(([el,w,h])=>{
-   const x=w/Math.max(1,Math.round(w/size)),y=h/Math.max(1,Math.round(h/size));
-   off=Math.max(off,Math.abs(x/size-1),Math.abs(y/size-1),Math.abs(x/y-1));return[el,x,y]});
-  const cost=off*20+Math.abs(size/goal-1)*.6;
-  if(!best||cost<best[0])best=[cost,fit];
- }
- best[1].forEach(([el,x,y])=>{el.style.setProperty('--gx',x+'px');el.style.setProperty('--gy',y+'px')});
+ const W=foot?.offsetWidth;if(!W)return;
+ if(W!==boxW||!$('.areas[open]',foot)){boxW=W;box=fit(W,foot.offsetHeight,Math.min(78,Math.max(56,W/6)),.8,1.25)[1]}
+ grids.forEach(el=>{if(!el.offsetHeight)return;const[,x,y]=fit(el.offsetWidth,el.offsetHeight,box,.85,1.18);
+  el.style.setProperty('--gx',x+'px');el.style.setProperty('--gy',y+'px')});
 };
 fitGrids();
 if('ResizeObserver'in window){const ro=new ResizeObserver(fitGrids);grids.forEach(el=>ro.observe(el))}
