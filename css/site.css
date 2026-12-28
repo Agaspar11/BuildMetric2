@@ -937,3 +937,12 @@ footer{--row:5px}
 footer .fc li,footer .areas ul li,footer .areas div div:last-child li{padding-block:var(--row);break-inside:avoid}
 footer .fc li:has(>a),footer .areas ul li:has(>a),footer .areas div div:last-child li:has(>a){padding-block:0}
 footer li>a{padding-block:var(--row)}
+
+/* one size for every H2 on every page */
+#main section h2,#main section.disc h2,#main section.acc h2{font-size:clamp(32px,4.1vw,60px);line-height:1.05;letter-spacing:-.045em}
+/* Discover: heading on two lines, description exactly as wide as the heading */
+.disc .head>div:first-child{container-type:normal}
+@media(min-width:480px){
+.disc .ln{display:block;white-space:nowrap}
+#main .disc .head{grid-template-columns:min-content;justify-content:center}
+}
