@@ -951,25 +951,18 @@ footer li>a{padding-block:var(--row)}
 .hx:not(.full-bg) .scene::before{clip-path:polygon(0 100%,50% 54.5%,50% 100%)}
 
 /* ---------- service page templates: t-service, t-national, t-qs, t-city ---------- */
-/* shared: edge-to-edge Ink hero, page-type label and breadcrumb */
+/* shared: edge-to-edge Ink hero */
 .hx.ik{width:100%;border-radius:0;background:var(--ink);color:var(--white);padding-inline:max(calc(var(--in) + var(--gut)),calc((100% - 1480px)/2 + var(--gut)))}
 .hx.ik .scene::before,.hx.ik .scene::after{display:none}
 .ik .scn .sk{border:0}
 #main .ik .ht>p{color:var(--onink)}
 .ik .btn.line{color:var(--white)}.ik .btn.line .ar{background:var(--aqua);color:var(--ink)}
-.ind{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:clamp(18px,2vw,28px)}
-#main .ind .kind{display:flex;align-items:center;gap:9px;background:var(--aqua);color:var(--ink);font-weight:700;font-size:15px;line-height:1;padding:9px 13px;border-radius:6px}
-.ind .kind::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--ink)}
-.ind ol{display:flex;flex-wrap:wrap;gap:2px 0;font-size:15px;line-height:1.5;color:var(--onink)}
-.ind li:not(:last-child)::after{content:"/";margin-inline:9px;color:var(--aqua)}
-.ind li[aria-current]{color:var(--white);font-weight:600}
-.ind a{color:inherit;text-decoration:underline;text-decoration-color:#ffffff66;text-underline-offset:4px;padding-block:6px}.ind a:hover{color:var(--aqua)}
 .ik+.merge,.ik+.merge .strip{background:#12222f}.ik+.merge{box-shadow:0 0 0 1px #ffffff1f,0 26px 60px #05121f38}
 
 /* Australia-wide: centred words over a row of cities */
 .t-national .hx{display:block;min-height:0;padding-bottom:0;padding-top:calc(var(--hh) + clamp(34px,4.4vw,64px))}
 .t-national .ht{width:100%;max-width:1000px;margin-inline:auto;text-align:center}
-.t-national :is(.ind,.ind ol,.acts){justify-content:center}
+.t-national .acts{justify-content:center}
 .t-national .ht>p:not(.nl){margin-inline:auto;text-wrap:balance}
 .t-national .scene{position:relative;inset:auto;width:100vw;margin:clamp(30px,3.4vw,50px) 0 0 calc(50% - 50vw);height:clamp(250px,25vw,400px)}
 .band{display:grid;grid-template-columns:1fr 1fr 1.5fr 1fr 1fr;gap:clamp(8px,1vw,14px);height:100%;margin-inline:-5%}
@@ -995,7 +988,7 @@ footer li>a{padding-block:var(--row)}
 @media(max-width:760px){
 .band{grid-template-columns:1fr 1.6fr 1fr;margin-inline:-9%}.band .sk:is(:first-child,:last-child){display:none}
 .t-national .scene{height:58vw}
-.t-national .ht{text-align:left}.t-national :is(.ind,.ind ol,.acts){justify-content:flex-start}
+.t-national .ht{text-align:left}.t-national .acts{justify-content:flex-start}
 }
 
 /* intro panel: photos lead on the quantity surveying page */
