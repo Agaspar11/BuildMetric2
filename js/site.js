@@ -48,7 +48,7 @@ if(!calm&&'IntersectionObserver'in window){
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){io.unobserve(e.target);e.target.classList.add('seen')}}),{rootMargin:'0px 0px -4% 0px'});
  for(const [fx,sel] of Object.entries({
   up:'main h2:not(.vh),.mega,.head .txt,.big1,.sub2,.grow li,.wy .qa,.faq .qa,.acc li,.clients li',
-  card:'.pack,.cities li,.duo article,.six article,.who4 article,.four article,.guar ol>li,.steps li,.card,.inc li,.svc6 li,.case,.card2,.map,.posts article,.ig li,.form,.vid,.ab-tri article,.ab-two>*,.ab-pan,.bl article,.gv-how ol>li,.gv-bon article,.gv-why>div,.gv-form,.co-map>.d',
+  card:'.pack,.cities li,.duo article,.six article,.who4 article,.four article,.guar ol>li,.steps li,.card,.inc li,.svc6 li,.case,.card2,.map,.posts article,.ig li,.form,.vid,.ab-tri article,.ab-two>*,.ab-pan,.bl article,.gv-how ol>li,.gv-bon article,.gv-why>div,.gv-form,.co-map>.d,.co-card',
   wipe:'.ab-pic img,.gv-why>img,.mosaic .sk>img,.two .sk>img,.stick img,.wy>img,.faq .wrap img,.office>img,.grow .sk>img',
   side:'.rail',ink:'.big',cells:'.gl,.cells'
  }))$$(sel).forEach(el=>{el.dataset.fx=fx;io.observe(el)});
@@ -117,4 +117,28 @@ if(form)form.onsubmit=async e=>{
  }catch{say((form.dataset.no||'Your enquiry didn’t send.')+' Please call 1300 819 112 or email sales@buildmetric.com.au.',true)}
  b.disabled=false;
 };
+}
+
+/* Contact form: Project Type and How can we help open as dropdowns around HubSpot's own fields */
+const hs=document.querySelector('.f .hs-form-html');
+if(hs){
+  const shut=(b,back)=>{if(b.getAttribute('aria-expanded')==='true'){b.setAttribute('aria-expanded','false');if(back)b.focus()}};
+  const sync=(b,g)=>{const v=[...g.querySelectorAll('input:checked')].map(i=>i.value);b.firstChild.textContent=v.join(', ')||'Select';b.classList.toggle('has',!!v.length)};
+  let tap=false;hs.addEventListener('pointerdown',()=>{tap=true},true);hs.addEventListener('keydown',()=>{tap=false},true);
+  const build=()=>hs.querySelectorAll('.hsfc-CheckboxFieldGroup__Options,.hsfc-RadioFieldGroup__Options').forEach(g=>{
+    if(g.previousElementSibling?.classList.contains('dd'))return;
+    const b=document.createElement('button'),lab=g.getAttribute('aria-labelledby');
+    b.type='button';b.className='dd';b.id=lab+'-dd';b.innerHTML='<span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+    b.setAttribute('aria-expanded','false');b.setAttribute('aria-labelledby',lab+' '+b.id);
+    g.before(b);sync(b,g);
+    const open=()=>{const y=b.getBoundingClientRect().top;hs.querySelectorAll('.dd').forEach(o=>o!==b&&shut(o));b.setAttribute('aria-expanded','true');scrollBy({top:b.getBoundingClientRect().top-y,behavior:'instant'})};
+    b.onclick=()=>b.getAttribute('aria-expanded')==='true'?shut(b):open();
+    b.onkeydown=e=>{if(e.key==='ArrowDown'){e.preventDefault();open();(g.querySelector('input:checked')||g.querySelector('input')).focus()}if(e.key==='Escape')shut(b)};
+    g.addEventListener('change',()=>sync(b,g));
+    g.addEventListener('click',e=>{if(e.detail&&e.target.closest('label')&&g.querySelector('[type=radio]'))setTimeout(()=>shut(b,1),120)});
+    g.addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Enter'){e.preventDefault();shut(b,1)}});
+    b.parentElement.addEventListener('focusout',e=>{if(!tap&&e.relatedTarget&&!b.parentElement.contains(e.relatedTarget))shut(b)});
+  });
+  new MutationObserver(build).observe(hs,{childList:true,subtree:true});build();
+  document.addEventListener('click',e=>hs.querySelectorAll('.dd').forEach(b=>b.parentElement.contains(e.target)||shut(b)));
 }
