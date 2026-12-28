@@ -20,6 +20,7 @@ if(!calm&&words.length)timer=setInterval(()=>{if(!document.hidden)show((at+1)%wo
 
 // Video
 if($('.play'))$('.play').onclick=e=>{e.preventDefault();const v=$('.vid video');$('#intro-video').scrollIntoView({behavior:calm?'auto':'smooth'});v.play().catch(()=>{})};
+if($('.pb')){const v=$('.vid video');$('.pb').onclick=()=>{v.play().catch(()=>{});v.focus()};v.addEventListener('play',()=>v.parentElement.classList.add('on'))}
 
 // Plotted cells: the logo arrow on the node grid, one amber
 if($('.cells'))$('.cells').innerHTML=[[1,0],[2,0],[3,0],[3,1],[3,2],[2,1,'#ffa800'],[1,2,'#fff'],[0,1,'rgb(45 226 210/.35)']]
@@ -46,9 +47,9 @@ if(!calm&&'IntersectionObserver'in window){
  root.classList.add('mo');
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){io.unobserve(e.target);e.target.classList.add('seen')}}),{rootMargin:'0px 0px -4% 0px'});
  for(const [fx,sel] of Object.entries({
-  up:'main h2,.mega,.head .txt,.big1,.sub2,.grow li,.wy .qa,.faq .qa,.acc li,.clients li',
-  card:'.pack,.cities li,.duo article,.six article,.who4 article,.four article,.guar ol>li,.steps li,.card,.inc li,.svc6 li,.case,.card2,.map,.posts article,.ig li,.form,.vid',
-  wipe:'.mosaic .sk>img,.two .sk>img,.stick img,.wy>img,.faq .wrap img,.office>img,.grow .sk>img',
+  up:'main h2:not(.vh),.mega,.head .txt,.big1,.sub2,.grow li,.wy .qa,.faq .qa,.acc li,.clients li',
+  card:'.pack,.cities li,.duo article,.six article,.who4 article,.four article,.guar ol>li,.steps li,.card,.inc li,.svc6 li,.case,.card2,.map,.posts article,.ig li,.form,.vid,.ab-tri article,.ab-help>:is(.p,.d),.bl article,.gv-how ol>li,.gv-bon article,.gv-why>div,.gv-form,.co>.d li',
+  wipe:'.ab-pic img,.gv-why>img,.mosaic .sk>img,.two .sk>img,.stick img,.wy>img,.faq .wrap img,.office>img,.grow .sk>img',
   side:'.rail',ink:'.big',cells:'.gl,.cells'
  }))$$(sel).forEach(el=>{el.dataset.fx=fx;io.observe(el)});
 }
@@ -85,7 +86,7 @@ $$('.rail').forEach(rail=>{
 });
 
 // Accordions: the line runs left to right, then the next answer opens. A click opens that answer and its line starts from the beginning.
-$$('.qa').forEach(qa=>{
+$$('.qa:not(.still)').forEach(qa=>{
  const ds=$$('details',qa);
  if(calm||!('IntersectionObserver'in window))return;
  qa.classList.add('auto','rest');
@@ -111,9 +112,9 @@ if(form)form.onsubmit=async e=>{
  const hutk=document.cookie.match(/hubspotutk=([^;]+)/)?.[1];
  b.disabled=true;say('Sending…');
  try{
-  const r=await fetch('https://api-ap1.hsforms.com/submissions/v3/integration/submit/443163223/c764edd4-3013-4301-842b-012dbed04b90',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields,context:{pageUri:location.href,pageName:document.title,...(hutk&&{hutk})}})});
-  if(!r.ok)throw 0;form.reset();say('Form submitted. Thank you, we’ll be in touch soon.');
- }catch{say('Your enquiry didn’t send. Please call 1300 819 112 or email sales@buildmetric.com.au.',true)}
+  const r=await fetch(form.dataset.to||'https://api-ap1.hsforms.com/submissions/v3/integration/submit/443163223/c764edd4-3013-4301-842b-012dbed04b90',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields,context:{pageUri:location.href,pageName:document.title,...(hutk&&{hutk})}})});
+  if(!r.ok)throw 0;form.reset();say(form.dataset.ok||'Form submitted. Thank you, we’ll be in touch soon.');
+ }catch{say((form.dataset.no||'Your enquiry didn’t send.')+' Please call 1300 819 112 or email sales@buildmetric.com.au.',true)}
  b.disabled=false;
 };
 }
