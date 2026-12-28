@@ -946,3 +946,6 @@ footer li>a{padding-block:var(--row)}
 .disc .ln{display:block;white-space:nowrap}
 #main .disc .head{grid-template-columns:min-content;justify-content:center}
 }
+
+/* inner heroes: the backing shape shows only at the lower left, never up by the header */
+.hx:not(.full-bg) .scene::before{clip-path:polygon(0 100%,50% 54.5%,50% 100%)}
