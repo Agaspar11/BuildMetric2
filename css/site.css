@@ -1039,7 +1039,7 @@ footer li>a{padding-block:var(--row)}
 
 /* Blogs: the site photo shows through the word, the newest article sits across the fold */
 .t-blogs .hx{padding-bottom:clamp(150px,17vw,280px);justify-content:center}
-#main.t-blogs .hx h1{font-size:clamp(118px,31vw,500px);line-height:.95;letter-spacing:-.07em;text-align:center;padding:0 .06em .3em 0;margin:-.1em 0 -.18em;color:transparent;background:linear-gradient(#ffffff6b,#ffffff6b),url(../assets/about-hero.webp) 50% 42%/cover;-webkit-background-clip:text;background-clip:text}
+
 #main>section.bl{position:relative;z-index:2;margin-top:clamp(-250px,-14vw,-110px);padding-inline:var(--gut);display:grid;gap:clamp(16px,1.7vw,26px)}
 .bl article{background:var(--white);border:1px solid var(--edgec);border-radius:var(--R);overflow:hidden;display:flex;flex-direction:column}
 .bl article>div{padding:clamp(20px,2vw,32px)}.bl img{width:100%;aspect-ratio:3/2;object-fit:cover}
@@ -1079,72 +1079,29 @@ footer li>a{padding-block:var(--row)}
 .f .hsfc-Button{width:100%;min-height:54px;padding:14px 22px!important;border:0!important;border-radius:8px!important;background:var(--amber)!important;color:var(--ink)!important;font:700 17px/1.2 "Plus Jakarta Sans",system-ui,sans-serif!important;cursor:pointer}
 /* Giveaway: the prize is a ticket, and the steps are torn from the same roll */
 
-
-
-
-
-
 .tk{--n:11px;display:grid;grid-template-columns:auto 1fr;margin-top:26px;max-width:570px;background:var(--amber);color:var(--ink);border-radius:var(--r);-webkit-mask:radial-gradient(circle var(--n) at 58px 0,#0000 98%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle var(--n) at 58px 100%,#0000 98%,#000) 0 100%/100% 51% no-repeat;mask:radial-gradient(circle var(--n) at 58px 0,#0000 98%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle var(--n) at 58px 100%,#0000 98%,#000) 0 100%/100% 51% no-repeat}
 .tk .s{width:58px;writing-mode:vertical-rl;rotate:180deg;display:grid;place-items:center;font-weight:800;letter-spacing:-.01em;border-left:2px dashed #05121f80}
 .tk>div{padding:18px 24px 20px}#main .tk p{color:var(--ink)}#main .tk .pz{font-weight:700;font-size:15px}
 #main .tk .v{font-weight:800;font-size:clamp(22px,2vw,29px);line-height:1.15;letter-spacing:-.035em;margin:2px 0 6px}
 .ck{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:15px;color:var(--onink)}.ck li{display:flex;gap:8px;align-items:center}.ck svg{width:16px;height:16px;flex:none;color:var(--aqua)}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 @media(max-width:1080px){
 
 .ab-tri{grid-template-columns:1fr 1fr}.ab-tri .b{grid-column:1/-1;grid-row:1;min-height:52vw}.ab-tri article{min-height:0}
 .bl3{grid-template-columns:1fr 1fr}.bl3 article:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.bl3 article:last-child img{height:100%}
 
-
 }
 @media(max-width:760px){
 .ab-tri{grid-template-columns:1fr}.ab-tri .b{grid-row:auto;min-height:104vw}.ab-tri .c>img{order:0}.ab-tri :is(.a,.c)>img{height:66vw}
 .pb{width:76px;height:76px}
-.t-blogs .hx{padding-bottom:130px}#main.t-blogs .hx h1{font-size:35vw}#main>section.bl{margin-top:-96px}
+.t-blogs .hx{padding-bottom:130px}#main>section.bl{margin-top:-96px}
 .bl1 article,.bl2,.bl3,.bl3 article:last-child{grid-template-columns:1fr}.bl1 article,.bl3 article:last-child{display:flex}.bl1 img{min-height:0;height:auto;aspect-ratio:3/2}.bl2 img{aspect-ratio:3/2}
 
 .ck{flex-direction:column}
 
-
-
 }
 @media(max-width:480px){.f .hsfc-Step__Content,.f .hsfc-Step__Content>.hsfc-Row:first-child{grid-template-columns:minmax(0,1fr)!important}.f .hsfc-Step__Content>.hsfc-Row:nth-child(n){grid-column:1/-1}}
 .form :is(input,select,textarea){font-size:16px}
-
-@media(max-width:760px){
-#main.t-blogs .hx h1{font-size:34.5vw;margin-inline:-3vw}
-
-}
 
 /* ---------- About ---------- */
 
@@ -1192,7 +1149,7 @@ footer li>a{padding-block:var(--row)}
 
 /* About hero: same as Blogs, the site photo shows through the word and a white card sits across the fold */
 .t-about .hx{padding-bottom:clamp(130px,14vw,230px);justify-content:center}
-#main.t-about .hx h1{font-size:clamp(108px,27vw,440px);line-height:.95;letter-spacing:-.06em;text-align:center;padding:0 .06em .06em 0;color:transparent;background:linear-gradient(#ffffff6b,#ffffff6b),url(../assets/about-hero.webp) 50% 42%/cover;-webkit-background-clip:text;background-clip:text}
+
 #main>section.ab-disc{position:relative;z-index:2;margin-top:clamp(-210px,-12vw,-110px);padding:0 var(--gut) var(--pad)}
 .ab-card{display:grid;grid-template-columns:1fr 1.12fr;background:var(--white);border-radius:var(--R);overflow:hidden;box-shadow:0 0 0 1px var(--edgec),0 26px 60px #05121f2e}
 .ab-pic{position:relative;min-height:clamp(320px,38vw,560px)}
@@ -1207,7 +1164,7 @@ footer li>a{padding-block:var(--row)}
 .mo .ab-pan.seen .ab-std i{animation:grow .5s cubic-bezier(.2,.8,.2,1) backwards;transform-origin:0 100%}
 @keyframes grow{from{transform:scaleY(.08);opacity:.2}}
 @media(max-width:760px){
-.t-about .hx{padding-bottom:130px}#main.t-about .hx h1{font-size:30.5vw;margin-inline:-3vw}#main>section.ab-disc{margin-top:-96px}
+.t-about .hx{padding-bottom:130px}#main>section.ab-disc{margin-top:-96px}
 .ab-card,.ab-pan{grid-template-columns:1fr}.ab-pic{min-height:0;aspect-ratio:1.15}
 }
 #main .ab-pan .btn{align-self:center}
@@ -1223,7 +1180,7 @@ footer li>a{padding-block:var(--row)}
 
 /* Contact hero: same as Blogs and About, with the form on the white card */
 .t-contact .hx{padding-bottom:clamp(130px,14vw,230px);justify-content:center}
-#main.t-contact .hx h1{font-size:clamp(48px,17.2vw,272px);line-height:1;letter-spacing:-.06em;white-space:nowrap;text-align:center;padding:0 .06em .06em 0;color:transparent;background:linear-gradient(#ffffff8c,#ffffff8c),url(../assets/contact-hero.webp) 50% 70%/cover;-webkit-background-clip:text;background-clip:text}
+
 #main>section.co-sec{position:relative;z-index:2;margin-top:clamp(-210px,-12vw,-110px);padding:0 var(--gut) var(--pad)}
 .co-card{display:grid;grid-template-columns:1fr minmax(0,1.3fr);background:var(--white);border-radius:var(--R);overflow:hidden;box-shadow:0 0 0 1px var(--edgec),0 26px 60px #05121f2e}
 .co-card .t{display:flex;flex-direction:column;background:var(--fog)}
@@ -1231,7 +1188,7 @@ footer li>a{padding-block:var(--row)}
 .co-card .t>img{flex:1 1 0;min-height:0;width:100%;height:0;object-fit:cover;object-position:46% 50%}
 .co-card .f{padding:clamp(22px,3.4vw,56px);min-height:640px;scroll-margin-top:100px}
 @media(max-width:900px){.co-card{grid-template-columns:minmax(0,1fr)}.co-card .t{display:grid;grid-template-columns:1.2fr 1fr}.co-card .t>img{height:100%;min-height:260px}.co-card .f{min-height:0}}
-@media(max-width:760px){.t-contact .hx{padding-bottom:130px}#main.t-contact .hx h1{font-size:17.6vw;margin-inline:-3vw}#main>section.co-sec{margin-top:-96px}}
+@media(max-width:760px){.t-contact .hx{padding-bottom:130px}#main>section.co-sec{margin-top:-96px}}
 @media(max-width:560px){.co-card .t{display:flex;flex-direction:column-reverse}.co-card .t>img{flex:none;height:62vw}}
 @media(max-width:1080px){.ab-vid .pb{width:64px;height:64px}.ab-vid .pb svg{width:28px}}
 
@@ -1259,7 +1216,7 @@ footer li>a{padding-block:var(--row)}
 /* Services */
 .t-svc .hx{display:flex;align-items:flex-end;min-height:0;justify-content:center;padding-bottom:clamp(130px,14vw,230px)}
 :is(.t-svc,.t-leg) .ht{width:100%;max-width:none;position:relative;z-index:1}
-#main.t-svc .hx h1{font-size:clamp(66px,20.6vw,344px);line-height:.95;letter-spacing:-.06em;text-align:center;padding:0 .06em .06em 0;color:transparent;background:linear-gradient(#ffffff8c,#ffffff8c),url(../assets/svc-hero.webp) 50% 46%/cover;-webkit-background-clip:text;background-clip:text}
+
 #main>section.sv-in{position:relative;z-index:2;margin-top:clamp(-210px,-12vw,-110px);padding:0 var(--gut)}
 .sv-card{display:grid;grid-template-columns:1.25fr 1fr;background:var(--white);border-radius:var(--R);overflow:hidden;box-shadow:0 0 0 1px var(--edgec),0 26px 60px #05121f2e}
 .sv-card .tx1{padding:clamp(24px,3.6vw,60px)}#main .sv-card .d{margin-top:18px;color:var(--mute)}
@@ -1286,7 +1243,7 @@ footer li>a{padding-block:var(--row)}
 .sv-posts h3{font-size:clamp(20px,1.5vw,24px);font-weight:800;letter-spacing:-.035em;line-height:1.18;text-wrap:pretty}#main .sv-posts p:not(.by){margin-top:12px;color:var(--mute)}
 @media(min-width:1081px){.t-svc .faq img{order:2}.t-svc .faq .wrap{grid-template-columns:7fr 5fr}}
 @media(max-width:1080px){.sv-posts{grid-template-columns:1fr 1fr}.sv-q li:nth-child(n){grid-column:span 3}.sv-q li:last-child{grid-column:1/-1}}
-@media(max-width:760px){#main.t-svc .hx h1{font-size:22vw;margin-inline:-3vw}.t-svc .hx{padding-bottom:130px}#main>section.sv-in{margin-top:-96px}
+@media(max-width:760px){.t-svc .hx{padding-bottom:130px}#main>section.sv-in{margin-top:-96px}
 .sv-card,.sv-posts{grid-template-columns:minmax(0,1fr)}.sv-card .ph{order:-1;min-height:0;aspect-ratio:1.1}.sv-card .ph img{object-position:50% 12%}.sv-q li:nth-child(n){grid-column:1/-1}
 #main .rail.sv li{grid-template-columns:1fr;grid-template-rows:auto 1fr;flex-basis:82vw}.rail.sv img{width:100%;height:52vw;clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),0 100%)}.rail.sv div{padding:20px 24px 28px;justify-content:flex-start}}
 
@@ -1301,8 +1258,7 @@ footer li>a{padding-block:var(--row)}
 
 /* Privacy and Terms heading: same as Blogs, the site photo shows through the word and a white card sits across the fold */
 .t-leg .hx{display:flex;align-items:flex-end;justify-content:center;min-height:0;padding-bottom:clamp(130px,14vw,230px)}
-#main.t-leg .hx h1{font-size:clamp(46px,14.4vw,210px);line-height:1;letter-spacing:-.06em;text-align:center;white-space:nowrap;padding:0 .06em .16em 0;margin-bottom:-.1em;color:transparent;background:linear-gradient(#ffffff80,#ffffff80),url(../assets/mel-office.webp) 50% 40%/cover;-webkit-background-clip:text;background-clip:text}
-#main.t-terms .hx h1{font-size:min(10.3vw,150px);line-height:1.4;padding-bottom:.224em;margin-bottom:-.14em;background-image:linear-gradient(#ffffffa3,#ffffffa3),url(../assets/esa-hero.webp)}
+
 #main>.lgw{position:relative;z-index:2;margin-top:clamp(-210px,-12vw,-110px);padding:0 var(--gut) var(--pad)}
 .lg{display:grid;grid-template-columns:378px minmax(0,1fr);gap:clamp(28px,4.4vw,76px);align-items:start;background:var(--white);border-radius:var(--R);padding:clamp(18px,2.4vw,40px);box-shadow:0 0 0 1px var(--edgec),0 26px 60px #05121f2e}
 .lgb{padding-block:clamp(8px,1.4vw,22px)}.lgb>:last-child{padding-bottom:0}
@@ -1318,13 +1274,13 @@ footer li>a{padding-block:var(--row)}
 @media(max-width:900px){.lg{grid-template-columns:minmax(0,1fr)}.toc{position:relative;top:0;max-height:none}#main .toc a{white-space:normal;min-height:46px}}
 @media(max-width:480px){#main .toc a{min-height:54px;padding-block:7px;font-size:15.5px;line-height:1.28}}
 @media(max-width:760px){.t-leg .hx{padding-bottom:130px}#main>.lgw{margin-top:-96px}
-#main.t-leg .hx h1{font-size:14.4vw;margin-inline:-3vw}#main.t-terms .hx h1{font-size:10.2vw;line-height:1.412;padding-bottom:.226em;margin-bottom:-.141em}}
+}
 .lgb a{overflow-wrap:anywhere}
 
 /* Blog post */
 .t-post .hx{display:block;min-height:0;padding-bottom:clamp(150px,20vw,320px)}
 :is(.t-post,.t-map) .ht{width:100%;max-width:none;position:relative;z-index:1}
-#main.t-post .hx h1{font-size:clamp(35px,5.3vw,84px);line-height:1.02;letter-spacing:-.05em;max-width:16.5em;margin-inline:auto;text-align:center;text-wrap:balance}
+
 .mt{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:clamp(22px,2.2vw,34px);font-size:16px;color:var(--onink)}
 .mt li{padding:9px 16px;border-radius:var(--r);background:#16293a}.mt b{color:var(--white)}
 #main>.po-im{position:relative;z-index:2;margin-top:clamp(-270px,-17vw,-120px);padding:0 var(--gut)}
@@ -1361,11 +1317,11 @@ footer li>a{padding-block:var(--row)}
 
 /* Sitemap */
 .t-map .hx{display:flex;align-items:flex-end;justify-content:center;min-height:0;padding-bottom:clamp(130px,14vw,230px)}
-#main.t-map .hx h1{font-size:min(21.5vw,344px);line-height:1;letter-spacing:-.06em;text-align:center;padding:0 .06em .16em 0;margin-bottom:-.12em;color:transparent;background:linear-gradient(#ffffff80,#ffffff80),url(../assets/mel-skyline.webp) 50% 60%/cover;-webkit-background-clip:text;background-clip:text}
+
 #main>.sm{position:relative;z-index:2;margin-top:clamp(-210px,-12vw,-110px);padding:0 var(--gut)}
 .sm-w{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(18px,4vw,72px);align-items:start;background:var(--white);border-radius:var(--R);padding:clamp(24px,3.6vw,60px);box-shadow:0 0 0 1px var(--edgec),0 26px 60px #05121f2e}
 #main .sm-w p{color:var(--mute);margin-bottom:26px}
-@media(max-width:760px){.t-map .hx{padding-bottom:130px}#main.t-map .hx h1{font-size:22vw;margin-inline:-3vw}#main>.sm{margin-top:-96px}
+@media(max-width:760px){.t-map .hx{padding-bottom:130px}#main>.sm{margin-top:-96px}
 }
 .tw thead td{background:var(--ink)}
 #main .po-c .btn.line{padding-inline:20px}#main .po-q .btn{align-self:center}.art a[href^=tel]{white-space:nowrap}
@@ -1374,7 +1330,7 @@ footer li>a{padding-block:var(--row)}
 .sm-w>div{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(28px,3.4vw,56px) clamp(16px,2.6vw,44px)}
 #main .sm-w p{margin:clamp(14px,1.6vw,24px) 0 26px;text-wrap:balance}#main .sm-w .btn{align-self:center}
 .sm-w>img{width:100%;height:100%;min-height:0;object-fit:cover;border-radius:var(--r);aspect-ratio:1}
-#main.t-map .hx h1{background-image:linear-gradient(#ffffff80,#ffffff80),url(../assets/map-hero.webp);background-position:50% 30%}
+
 @media(max-width:900px){#main .sm-w{grid-template-columns:1fr 1fr;gap:10px;padding:10px}.sm-w>div{grid-column:1/-1;order:2;padding:22px 14px 28px}.sm-w>img{aspect-ratio:4/3;height:auto}}
 /* Simple link columns */
 .sm-g{display:grid;grid-template-columns:1fr 1.15fr 1.7fr;gap:clamp(32px,5vw,88px);padding-top:clamp(48px,5.6vw,92px)}
@@ -1472,3 +1428,7 @@ footer li>a{padding-block:var(--row)}
 #main .cities .more{justify-content:center;text-align:center}
 }
 @media(min-width:761px){#main.t-qs>section:has(.four)>.cta .btn{align-self:flex-start}}
+
+/* Page titles: one size on every page except the homepage (size set in "#main .hx h1") */
+#main:not(.inner) .hx.ik h1{text-align:center;max-width:16.5em;margin-inline:auto}
+@media(min-width:761px) and (min-height:501px){#main:not(.inner,.t-post) .hx.ik h1{margin-bottom:clamp(22px,2.7vw,48px)}#main.t-blogs .hx.ik h1{margin-bottom:clamp(8px,1.75vw,38px)}}
