@@ -1384,3 +1384,6 @@ footer li>a{padding-block:var(--row)}
 @media(max-width:760px){.sm-p.l .ar{width:28px;height:28px}.sm-p.l li>a{gap:6px}}
 @media(max-width:380px){.sm-p.l li>:is(a,span){padding-inline:10px;font-size:15px}.sm-p.l .ar{width:24px;height:24px}}
 @media(max-width:350px){.sm-p.l .ar{display:none}}
+.sm-w{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+.sm-w>div{display:flex;flex-direction:column;align-items:center;max-width:46em}.sm-w p{text-wrap:balance}
+#main .sm-w{gap:clamp(14px,1.6vw,24px)}#main .sm-w .btn{align-self:center}
