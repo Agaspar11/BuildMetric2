@@ -1017,8 +1017,8 @@ footer li>a{padding-block:var(--row)}
 @media(min-width:1081px) and (max-width:1300px){.t-qs .scn .sk{right:29%}}
 
 /* ---------- About, Blogs, Giveaway, Contact ---------- */
-:is(.t-about,.t-blogs,.t-contact) .hx{display:flex;align-items:flex-end;min-height:0}
-:is(.t-about,.t-blogs,.t-contact) .ht{width:100%;max-width:none;position:relative;z-index:1}
+:is(.t-blogs,.t-contact) .hx{display:flex;align-items:flex-end;min-height:0}
+:is(.t-blogs,.t-contact) .ht{width:100%;max-width:none;position:relative;z-index:1}
 #main>section.ab-tri{margin-block:var(--g);border-radius:var(--R);overflow:clip}
 
 /* three points as one joined block: the middle photo runs the full height */
@@ -1148,13 +1148,7 @@ footer li>a{padding-block:var(--row)}
 @media(max-width:760px){.ab-tri :is(.a,.c)>img{height:66vw}}
 
 /* About hero: same as Blogs, the site photo shows through the word and a white card sits across the fold */
-.t-about .hx{padding-bottom:clamp(130px,14vw,230px);justify-content:center}
 
-#main>section.ab-disc{position:relative;z-index:2;margin-top:clamp(-210px,-12vw,-110px);padding:0 var(--gut) var(--pad)}
-.ab-card{display:grid;grid-template-columns:1fr 1.12fr;background:var(--white);border-radius:var(--R);overflow:hidden;box-shadow:0 0 0 1px var(--edgec),0 26px 60px #05121f2e}
-.ab-pic{position:relative;min-height:clamp(320px,38vw,560px)}
-.ab-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-.ab-txt{align-self:center;padding:clamp(24px,3.6vw,60px)}
 #main .ab-txt>p:not(.lab){margin-top:18px;color:var(--mute)}
 .ab-pan{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(20px,3.4vw,56px);padding:clamp(22px,2.6vw,40px) clamp(20px,3vw,48px)}
 .ab-std{display:contents}
@@ -1164,8 +1158,8 @@ footer li>a{padding-block:var(--row)}
 .mo .ab-pan.seen .ab-std i{animation:grow .5s cubic-bezier(.2,.8,.2,1) backwards;transform-origin:0 100%}
 @keyframes grow{from{transform:scaleY(.08);opacity:.2}}
 @media(max-width:760px){
-.t-about .hx{padding-bottom:130px}#main>section.ab-disc{margin-top:-96px}
-.ab-card,.ab-pan{grid-template-columns:1fr}.ab-pic{min-height:0;aspect-ratio:1.15}
+
+.ab-pan{grid-template-columns:1fr}
 }
 #main .ab-pan .btn{align-self:center}
 
@@ -1432,3 +1426,33 @@ footer li>a{padding-block:var(--row)}
 /* Page titles: one size on every page except the homepage (size set in "#main .hx h1") */
 #main:not(.inner) .hx.ik h1{text-align:center;max-width:16.5em;margin-inline:auto}
 @media(min-width:761px) and (min-height:501px){#main:not(.inner,.t-post) .hx.ik h1{margin-bottom:clamp(22px,2.7vw,48px)}#main.t-blogs .hx.ik h1{margin-bottom:clamp(8px,1.75vw,38px)}}
+
+/* ---------- About: the homepage hero turned around ---------- */
+.flip .ht{margin-left:auto;width:43%}
+#main .flip h1{text-align:left;margin:0}#main .flip .ht>p{margin-top:24px}
+.flip .acts{align-items:center;gap:24px}
+.flip .scn .sk,.flip .scn:first-child .sk{inset:0 30% 0 0}
+.flip .scn .sk>img,.flip .scn:first-child .sk>img{object-position:42% 45%}
+.flip .scn::after{display:none}
+.hx.full-bg.flip .scene::after{background:linear-gradient(265deg,#05121f 44%,#05121ff0 49%,#05121fb8 54%,#05121f66 60%,#05121f1f 68%,#05121f00 76%),linear-gradient(0deg,#05121fcc,#05121f00 45%)}
+.hd{display:flex}.hd button{width:26px;height:44px;display:grid;place-items:center}
+.hd button::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--white);opacity:.45;transition:width .3s,opacity .3s,background .3s}
+.hd button:not([aria-pressed=true]):hover::before{opacity:.8}.hd [aria-pressed=true]{width:46px}.hd [aria-pressed=true]::before{width:30px;opacity:1;background:var(--aqua)}
+.ab-m,.ab-m .ab-pan{background:#12222f}.ab-m{box-shadow:0 0 0 1px #ffffff1f,0 26px 60px #05121f38}
+.ab-m .ab-pan{grid-template-columns:auto 1fr}
+.ab-dis{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:clamp(32px,5vw,88px)}
+.ab-ph{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1vw,14px);height:clamp(320px,33vw,500px);border-radius:var(--R);overflow:clip}
+.ab-ph .sk{position:relative;overflow:hidden;border-radius:var(--R);transform:skewX(calc(-1*var(--sk)))}
+.ab-ph .sk:first-child{margin-left:-24%}.ab-ph .sk:last-child{margin-right:-24%}
+.ab-ph .sk>img{position:absolute;inset:0 -22%;width:144%;max-width:none;height:100%;object-fit:cover;transform:skewX(var(--sk))}
+.ab-ph .sk:first-child>img{object-position:60% 50%}
+@media(max-width:1080px){
+.flip .ht{width:100%}.flip .scn .sk,.flip .scn:first-child .sk{inset:0}.hx.full-bg.flip .scene::after{background:linear-gradient(180deg,#05121f1a 40%,#05121f 98%)}
+.ab-dis{grid-template-columns:minmax(0,1fr)}.ab-ph{height:52vw}
+}
+@media(max-width:760px){
+#main .flip h1{text-align:center}.flip .acts{gap:8px}.ab-m .ab-pan{grid-template-columns:minmax(0,1fr)}
+.ab-ph{height:52vw;gap:10px;border-radius:0}#main .ab-ph .sk:nth-child(n){margin:0;transform:none;border-radius:var(--r)}.ab-ph .sk>img{inset:0;width:100%;transform:none}
+}
+@media(max-height:500px) and (min-width:600px) and (max-width:1080px){.flip .ht{width:52%}.flip .scn .sk,.flip .scn:first-child .sk{inset:0 40% 0 0}.hx.full-bg.flip .scene::after{background:linear-gradient(270deg,#05121f 46%,#05121fb8 60%,#05121f33)}}
+@media(max-width:1080px) and (min-height:501px),(max-width:599px){.hx.full-bg.flip .scene::after{background:linear-gradient(180deg,#05121f1a 28%,#05121fb8 62%,#05121f 88%)}}
