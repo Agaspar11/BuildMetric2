@@ -12,8 +12,8 @@ sb.onclick=()=>drop(!sub.classList.contains('open'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){drop(false);menu(false)}});
 document.addEventListener('click',e=>{const a=e.target.closest('#nav a');if(a||!sub.contains(e.target))drop(false);if(a)menu(false)});
 
-// Hero: each word (or square, on About) brings up its photo. Stops for good once someone picks one.
-const words=$$('.wd button,.hd button'),slides=$$('.scn');let at=0,timer;
+// Hero: each word brings up its photo. Stops for good once someone picks one.
+const words=$$('.wd button'),slides=$$('.scn');let at=0,timer;
 const show=i=>{at=i;words.forEach((w,j)=>w.setAttribute('aria-pressed',j===i));slides.forEach((s,j)=>s.classList.toggle('on',j===i))};
 words.forEach((w,i)=>w.onclick=()=>{clearInterval(timer);show(i)});
 if(!calm&&words.length)timer=setInterval(()=>{if(!document.hidden)show((at+1)%words.length)},5000);
@@ -87,7 +87,7 @@ if(!calm&&'IntersectionObserver'in window){
  for(const [fx,sel] of Object.entries({
   up:'main h2:not(.vh),.mega,.head .txt,.big1,.sub2,.grow li,.wy .qa,.faq .qa,.acc li,.clients li',
   card:'.pack,.cities li,.duo article,.six article,.who4 article,.four article,.guar ol>li,.steps li,.card,.inc li,.svc6 li,.case,.card2,.map,.posts article,.ig li,.form,.vid,.ab-tri article,.ab-two>*,.ab-pan,.bl article,.co-map>.d,.co-card,.sv-q li,.sv-posts article,.kt,.nd,.bt',
-  wipe:'.ab-ph img,.mosaic .sk>img,.two .sk>img,.stick img,.wy>img,.faq .wrap img,.office>img,.grow .sk>img',
+  wipe:'.mosaic .sk>img,.two .sk>img,.stick img,.wy>img,.faq .wrap img,.office>img,.grow .sk>img',
   side:'.rail',ink:'.big',cells:'.gl,.cells'
  }))$$(sel).forEach(el=>{if(el.closest('.k')||(phone.matches&&el.closest('.mrail')))return;el.dataset.fx=fx;io.observe(el)});
 }
