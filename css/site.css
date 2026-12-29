@@ -1461,3 +1461,9 @@ footer li>a{padding-block:var(--row)}
 @media(max-height:500px) and (min-width:600px) and (max-width:1080px){.hx.full-bg.flip{padding-top:110px}.flip .ht{width:46%}.flip .scene{inset:0 50% 0 0;height:100%;-webkit-mask-image:linear-gradient(90deg,#000 58%,#0000);mask-image:linear-gradient(90deg,#000 58%,#0000)}#main .flip h1{text-align:left}}
 #main .ab-tri article:is(.a,.c)>div>h2:nth-child(n){font-size:clamp(25px,2.2vw,33px);line-height:1.2;letter-spacing:-.035em;margin:0}
 #main .ab-tri article.b>h2:nth-child(n){font-size:clamp(32px,3.5vw,52px);line-height:1.02;margin:0}
+/* The hero ends at the middle of the standards bar: the bar spans two equal rows, and the blue and photo stop at the line between them */
+.hx.full-bg.flip{grid-template-rows:auto 1fr 1fr;align-content:start;gap:0;padding-bottom:0;background:none;overflow:visible;z-index:2}
+.hx.full-bg.flip::before{content:"";position:absolute;inset:0;grid-row:auto/3;background:var(--ink);z-index:-1}
+.flip .scene{grid-row:auto/3}
+.flip .ht{grid-row:1;padding-bottom:clamp(36px,4vw,60px)}
+.flip .ab-pan{grid-row:2/4;box-shadow:0 26px 60px #05121f38}
