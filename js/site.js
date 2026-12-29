@@ -150,5 +150,5 @@ if(toc){
   const ls=[...toc.querySelectorAll('a')],ss=ls.map(a=>document.querySelector(a.getAttribute('href')));
   const mark=()=>{let k=0;ss.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.35)k=i});ls.forEach((a,i)=>a.classList.toggle('now',i===k))};
   addEventListener('scroll',mark,{passive:true});mark();
-  toc.addEventListener('click',e=>{if(e.target.closest('a')&&small.matches)toc.open=false});
+  toc.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||!small.matches)return;e.preventDefault();toc.open=false;history.replaceState(null,'',a.hash);const s=document.querySelector(a.hash);setTimeout(()=>s.scrollIntoView(),380)});
 }
