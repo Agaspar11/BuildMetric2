@@ -1212,7 +1212,7 @@ footer li>a{padding-block:var(--row)}
 .t-svc .hx{display:flex;align-items:flex-end;min-height:0;justify-content:center;padding-bottom:clamp(130px,14vw,230px)}
 :is(.t-svc,.t-leg) .ht{width:100%;max-width:none;position:relative;z-index:1}
 
-#main>section.sv-in{position:relative;z-index:2;margin-top:clamp(-210px,-12vw,-110px);padding:0 var(--gut)}
+
 .sv-card{display:grid;grid-template-columns:1.25fr 1fr;background:var(--white);border-radius:var(--R);overflow:hidden;box-shadow:0 0 0 1px var(--edgec),0 26px 60px #05121f2e}
 .sv-card .tx1{padding:clamp(24px,3.6vw,60px)}#main .sv-card .d{margin-top:18px;color:var(--mute)}
 .sv-card .qa{margin:28px 0}.sv-card .ph{position:relative;min-height:420px}
@@ -1238,7 +1238,7 @@ footer li>a{padding-block:var(--row)}
 .sv-posts h3{font-size:clamp(20px,1.5vw,24px);font-weight:800;letter-spacing:-.035em;line-height:1.18;text-wrap:pretty}#main .sv-posts p:not(.by){margin-top:12px;color:var(--mute)}
 @media(min-width:1081px){.t-svc .faq img{order:2}.t-svc .faq .wrap{grid-template-columns:7fr 5fr}}
 @media(max-width:1080px){.sv-posts{grid-template-columns:1fr 1fr}.sv-q li:nth-child(n){grid-column:span 3}.sv-q li:last-child{grid-column:1/-1}}
-@media(max-width:760px){.t-svc .hx{padding-bottom:130px}#main>section.sv-in{margin-top:-96px}
+@media(max-width:760px){
 .sv-card,.sv-posts{grid-template-columns:minmax(0,1fr)}.sv-card .ph{order:-1;min-height:0;aspect-ratio:1.1}.sv-card .ph img{object-position:50% 12%}.sv-q li:nth-child(n){grid-column:1/-1}
 #main .rail.sv li{grid-template-columns:1fr;grid-template-rows:auto 1fr;flex-basis:82vw}.rail.sv img{width:100%;height:52vw;clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),0 100%)}.rail.sv div{padding:20px 24px 28px;justify-content:flex-start}}
 
@@ -1467,3 +1467,8 @@ footer li>a{padding-block:var(--row)}
 .flip .scene{grid-row:auto/3}
 .flip .ht{grid-row:1;padding-bottom:clamp(36px,4vw,60px)}
 .flip .ab-pan{grid-row:2/4;box-shadow:0 26px 60px #05121f38}
+/* Services: the blue ends at the middle of the white card, built the same way */
+.hx.ik.half{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr 1fr;padding-bottom:0;background:none;overflow:visible;z-index:2}
+.half .bk{position:absolute;inset:0;grid-row:auto/3;z-index:-1}
+.half .ht{grid-row:1;padding-bottom:clamp(20px,2vw,34px)}@media(max-width:760px){.half .ht{padding-bottom:34px}}
+.half .sv-card{grid-row:2/4;color:var(--ink);text-align:left}
