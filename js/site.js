@@ -42,16 +42,54 @@ const fitGrids=()=>{
 fitGrids();
 if('ResizeObserver'in window){const ro=new ResizeObserver(fitGrids);grids.forEach(el=>ro.observe(el))}
 
+// Sideways card rows: move on by themselves in an endless loop, one whole card at a time. Hover, focus, touch or the pause button holds them.
+// .rail always slides. .mrail is a normal grid that turns into the same slider on phones.
+const phone=matchMedia('(max-width:760px)'),mouse=matchMedia('(hover:hover)').matches;
+const arrow=(d,t)=>`<button type="button" aria-label="${t}"><svg viewBox="0 0 16 16"><path d="${d}"/></svg></button>`;
+$$('.rail,.mrail').forEach(rail=>{
+ const only=rail.classList.contains('mrail'),set=[...rail.children],n=set.length;let ctl=$('.ctl',rail.closest('section'));
+ if(only){ctl=document.createElement('div');ctl.className='ctl mc';ctl.innerHTML=arrow('M13 8H3m4.5-4.5L3 8l4.5 4.5','Previous card')+arrow('M3 8h10M8.500 3.500 13 8l-4.500 4.500','Next card');rail.after(ctl)}
+ const [prev,next]=$$('button',ctl);
+ for(let c=Math.ceil(3000/(n*300));c>0;c--)set.forEach(li=>{const k=li.cloneNode(true);k.classList.add('k');k.setAttribute('aria-hidden','true');$$('a',k).forEach(a=>a.tabIndex=-1);rail.append(k)});
+ rail.classList.toggle('pair',n<3);
+ const live=()=>!only||phone.matches,step=()=>set[1].offsetLeft-set[0].offsetLeft,loop=()=>step()*n;
+ const jump=x=>rail.scrollTo({left:x,behavior:'instant'});
+ const to=x=>rail.scrollTo({left:x,behavior:calm?'instant':'smooth'});
+ const go=d=>{const w=loop(),x=rail.scrollLeft;if(d>0&&x>=w-4)jump(x-w);if(d<0&&x<4)jump(x+w);to((Math.round(rail.scrollLeft/step())+d)*step())};
+ let still=0,off=false,seen=false,touch=false,rest;const wait=()=>still=Date.now()+8000;
+ // Dots: one for each card
+ const dots=document.createElement('div');dots.className='dots';
+ set.forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',`Show ${i+1} of ${n}`);b.onclick=()=>{wait();const x=rail.scrollLeft;if(x>=loop()-4)jump(x-loop());to(i*step())};dots.append(b)});ctl.prepend(dots);
+ const mark=()=>{if(!live())return;const k=Math.round(rail.scrollLeft/step())%n;[...dots.children].forEach((b,i)=>i===k?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))};
+ // Once it stops: back to the first set, and always square on a card
+ const settle=()=>{if(touch||!live())return;const w=loop(),x=rail.scrollLeft;if(x>=w-4)jump(x-w);if(phone.matches){const t=Math.round(rail.scrollLeft/step())*step();if(Math.abs(t-rail.scrollLeft)>1)to(t)}};
+ rail.addEventListener('scroll',()=>{mark();clearTimeout(rest);rest=setTimeout(settle,180)},{passive:true});
+ rail.addEventListener('touchstart',()=>{touch=true;wait()},{passive:true});
+ for(const t of ['touchend','touchcancel'])rail.addEventListener(t,()=>{touch=false;wait();clearTimeout(rest);rest=setTimeout(settle,180)},{passive:true});
+ rail.addEventListener('wheel',wait,{passive:true});
+ let wide=innerWidth;addEventListener('resize',()=>{if(innerWidth!==wide){wide=innerWidth;jump(0);mark()}});
+ if(only){const f=()=>phone.matches?rail.tabIndex=0:rail.removeAttribute('tabindex');f();phone.addEventListener('change',f)}
+ mark();
+ prev.onclick=()=>{wait();go(-1)};next.onclick=()=>{wait();go(1)};
+ rail.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d&&e.target===rail&&live()){e.preventDefault();wait();go(d)}});
+ if(calm||!('IntersectionObserver'in window))return;
+ const b=document.createElement('button');b.type='button';b.className='hold';
+ const face=()=>{b.setAttribute('aria-label',off?'Start moving':'Stop moving');b.innerHTML=`<svg viewBox="0 0 16 16"><path d="${off?'M5 3v10l8-5z':'M5.5 3.5v9M10.5 3.5v9'}"/></svg>`};
+ b.onclick=()=>{off=!off;still=0;face()};face();prev.after(b);
+ new IntersectionObserver(es=>{seen=es.at(-1).isIntersecting},{threshold:.35}).observe(rail);
+ setInterval(()=>{if(live()&&seen&&!off&&!touch&&!document.hidden&&Date.now()>still&&!(mouse&&rail.matches(':hover'))&&!rail.matches(':focus-visible'))go(1)},4000);
+});
+
 // Motion: each kind of element gets its own move, played the moment it comes on screen
 if(!calm&&'IntersectionObserver'in window){
  root.classList.add('mo');
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){io.unobserve(e.target);e.target.classList.add('seen')}}),{rootMargin:'0px 0px -4% 0px'});
  for(const [fx,sel] of Object.entries({
   up:'main h2:not(.vh),.mega,.head .txt,.big1,.sub2,.grow li,.wy .qa,.faq .qa,.acc li,.clients li',
-  card:'.pack,.cities li,.duo article,.six article,.who4 article,.four article,.guar ol>li,.steps li,.card,.inc li,.svc6 li,.case,.card2,.map,.posts article,.ig li,.form,.vid,.ab-tri article,.ab-two>*,.ab-pan,.bl article,.gv-how ol>li,.gv-bon article,.gv-why>div,.gv-form,.co-map>.d,.co-card,.sv-q li,.sv-posts article,.kt,.nd,.bt',
-  wipe:'.ab-pic img,.gv-why>img,.mosaic .sk>img,.two .sk>img,.stick img,.wy>img,.faq .wrap img,.office>img,.grow .sk>img',
+  card:'.pack,.cities li,.duo article,.six article,.who4 article,.four article,.guar ol>li,.steps li,.card,.inc li,.svc6 li,.case,.card2,.map,.posts article,.ig li,.form,.vid,.ab-tri article,.ab-two>*,.ab-pan,.bl article,.co-map>.d,.co-card,.sv-q li,.sv-posts article,.kt,.nd,.bt',
+  wipe:'.ab-pic img,.mosaic .sk>img,.two .sk>img,.stick img,.wy>img,.faq .wrap img,.office>img,.grow .sk>img',
   side:'.rail',ink:'.big',cells:'.gl,.cells'
- }))$$(sel).forEach(el=>{el.dataset.fx=fx;io.observe(el)});
+ }))$$(sel).forEach(el=>{if(el.closest('.k')||(phone.matches&&el.closest('.mrail')))return;el.dataset.fx=fx;io.observe(el)});
 }
 
 // Rolling figures. Without script (or with reduced motion) the plain number stays.
@@ -63,27 +101,6 @@ if(!calm&&'IntersectionObserver'in window){
   n.innerHTML=[...t].map(c=>/\d/.test(c)?`<span class="dg"><span data-d="${c}">${[...'0123456789'].map(d=>`<b>${d}</b>`).join('')}</span></span>`:`<span>${c}</span>`).join('')+em;
   io.observe(n)});
 }
-
-// Sideways card rows: move on by themselves in an endless loop. Hover, focus, touch or the pause button holds them.
-$$('.rail').forEach(rail=>{
- const ctl=$('.ctl',rail.closest('section')),[prev,next]=$$('button',ctl),set=[...rail.children],n=set.length;
- for(let c=Math.ceil(3000/(n*300));c>0;c--)set.forEach(li=>{const k=li.cloneNode(true);k.setAttribute('aria-hidden','true');$$('a',k).forEach(a=>a.tabIndex=-1);rail.append(k)});
- rail.classList.toggle('pair',n<3);
- const loop=()=>rail.children[n].offsetLeft-set[0].offsetLeft;
- const jump=x=>rail.scrollTo({left:x,behavior:'instant'});
- const go=d=>{const w=loop(),x=rail.scrollLeft;if(d>0&&x>=w-4)jump(x-w);if(d<0&&x<4)jump(x+w);
-  rail.scrollBy({left:d*(set[1].offsetLeft-set[0].offsetLeft),behavior:calm?'auto':'smooth'})};
- let still=0,off=false,seen=false;const wait=()=>still=Date.now()+8000;
- prev.onclick=()=>{wait();go(-1)};next.onclick=()=>{wait();go(1)};
- rail.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d&&e.target===rail){e.preventDefault();wait();go(d)}};
- for(const t of ['touchstart','wheel'])rail.addEventListener(t,wait,{passive:true});
- if(calm||!('IntersectionObserver'in window))return;
- const b=document.createElement('button');b.type='button';b.className='hold';
- const face=()=>{b.setAttribute('aria-label',off?'Start moving':'Stop moving');b.innerHTML=`<svg viewBox="0 0 16 16"><path d="${off?'M5 3v10l8-5z':'M5.5 3.5v9M10.5 3.5v9'}"/></svg>`};
- b.onclick=()=>{off=!off;still=0;face()};face();prev.after(b);
- new IntersectionObserver(es=>{seen=es.at(-1).isIntersecting},{threshold:.35}).observe(rail);
- setInterval(()=>{if(seen&&!off&&!document.hidden&&Date.now()>still&&!rail.matches(':hover,:focus-within'))go(1)},4000);
-});
 
 // Accordions: the line runs left to right, then the next answer opens. A click opens that answer and its line starts from the beginning.
 $$('.qa:not(.still)').forEach(qa=>{
