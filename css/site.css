@@ -1364,10 +1364,9 @@ footer li>a{padding-block:var(--row)}
 #main.t-service .steps .num{justify-content:center}
 #main.t-service .why .head{align-items:center}
 
-/* About: the boxes keep a light wave running through them */
+/* About: each box gets its turn in the colour run */
 .ab-std i:nth-child(n){--n:0}.ab-std i:nth-child(2){--n:1}.ab-std i:nth-child(3){--n:2}.ab-std i:nth-child(4){--n:3}.ab-std i:nth-child(5){--n:4}.ab-std i:nth-child(6){--n:5}.ab-std i:nth-child(7){--n:6}.ab-std i:nth-child(8){--n:7}.ab-std i:nth-child(9){--n:8}.ab-std i:nth-child(10){--n:9}
-.mo .ab-pan.seen .ab-std i:nth-child(n){animation:grow .5s calc(var(--n)*70ms) cubic-bezier(.2,.8,.2,1) backwards,wave 2.8s calc(.9s + var(--n)*110ms) ease-in-out infinite;transform-origin:50% 100%}
-@keyframes wave{0%,34%,100%{translate:0 0;scale:1;filter:none}14%{translate:0 -7px;scale:1 1.1;filter:brightness(1.22)}}
+
 
 @media(max-width:760px){
 /* one whole card at a time */
@@ -1428,31 +1427,36 @@ footer li>a{padding-block:var(--row)}
 @media(min-width:761px) and (min-height:501px){#main:not(.inner,.t-post) .hx.ik h1{margin-bottom:clamp(22px,2.7vw,48px)}#main.t-blogs .hx.ik h1{margin-bottom:clamp(8px,1.75vw,38px)}}
 
 /* ---------- About: the homepage hero turned around ---------- */
-.flip .ht{margin-left:auto;width:43%}
-#main .flip h1{text-align:left;margin:0}#main .flip .ht>p{margin-top:24px}
-.flip .acts{align-items:center;gap:24px}
-.flip .scn .sk,.flip .scn:first-child .sk{inset:0 30% 0 0}
+.hx.full-bg.flip{min-height:clamp(480px,43vw,680px);padding-bottom:clamp(28px,4vw,60px)}
+.flip .ht{margin-left:auto;width:40%}
+#main .flip h1{text-align:left;margin:0 0 18px}
+.flip .scene{inset:0 34% 0 0;width:auto;-webkit-mask-image:linear-gradient(90deg,#000 58%,#0000);mask-image:linear-gradient(90deg,#000 58%,#0000)}
+.hx.full-bg.flip .scene::after{background:linear-gradient(0deg,#05121f99,#05121f00 45%)}
+.flip .scn .sk,.flip .scn:first-child .sk{inset:0}
 .flip .scn .sk>img,.flip .scn:first-child .sk>img{object-position:42% 45%}
 .flip .scn::after{display:none}
-.hx.full-bg.flip .scene::after{background:linear-gradient(265deg,#05121f 44%,#05121ff0 49%,#05121fb8 54%,#05121f66 60%,#05121f1f 68%,#05121f00 76%),linear-gradient(0deg,#05121fcc,#05121f00 45%)}
-.hd{display:flex}.hd button{width:26px;height:44px;display:grid;place-items:center}
+.hd{display:flex;margin-left:-8px}.hd button{width:26px;height:44px;display:grid;place-items:center}
 .hd button::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--white);opacity:.45;transition:width .3s,opacity .3s,background .3s}
 .hd button:not([aria-pressed=true]):hover::before{opacity:.8}.hd [aria-pressed=true]{width:46px}.hd [aria-pressed=true]::before{width:30px;opacity:1;background:var(--aqua)}
-.ab-m,.ab-m .ab-pan{background:#12222f}.ab-m{box-shadow:0 0 0 1px #ffffff1f,0 26px 60px #05121f38}
-.ab-m .ab-pan{grid-template-columns:auto 1fr}
-.ab-dis{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:clamp(32px,5vw,88px)}
-.ab-ph{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1vw,14px);height:clamp(320px,33vw,500px);border-radius:var(--R);overflow:clip}
-.ab-ph .sk{position:relative;overflow:hidden;border-radius:var(--R);transform:skewX(calc(-1*var(--sk)))}
-.ab-ph .sk:first-child{margin-left:-24%}.ab-ph .sk:last-child{margin-right:-24%}
-.ab-ph .sk>img{position:absolute;inset:0 -22%;width:144%;max-width:none;height:100%;object-fit:cover;transform:skewX(var(--sk))}
-.ab-ph .sk:first-child>img{object-position:60% 50%}
+.ab-dis{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(32px,4vw,64px) clamp(32px,5vw,88px)}
+.ab-ph{grid-area:1/2;height:clamp(360px,38vw,560px);border-radius:var(--R);overflow:clip}
+.ab-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+/* Standards: title, boxes and button spread edge to edge; colour runs through the boxes */
+.ab-dis .ab-pan{grid-area:2/1/3/3;display:flex;justify-content:space-between;border-radius:var(--R)}
+.ab-pan .btn{white-space:nowrap;flex:none}.ab-pan .ab-std{display:contents}.ab-pan .ab-std div{width:46%}
+.mo .ab-pan.seen .ab-std i:nth-child(n){animation:grow .5s calc(var(--n)*70ms) cubic-bezier(.2,.8,.2,1) backwards;transform-origin:50% 100%}
+.mo .ab-pan.seen .ab-std .on:nth-child(n){animation:grow .5s calc(var(--n)*70ms) cubic-bezier(.2,.8,.2,1) backwards,fill 6s calc(.6s + var(--n)*260ms) linear infinite backwards}
+.mo .ab-pan.seen .ab-std .on:nth-child(7){animation-name:grow,fillend}
+@keyframes fill{0%,100%{background:#ffffff24}4%,8%{background:var(--amber)}13%,68%{background:var(--aqua)}74%{background:#ffffff24}}
+@keyframes fillend{0%,100%{background:#ffffff24}4%,68%{background:var(--amber)}74%{background:#ffffff24}}
 @media(max-width:1080px){
-.flip .ht{width:100%}.flip .scn .sk,.flip .scn:first-child .sk{inset:0}.hx.full-bg.flip .scene::after{background:linear-gradient(180deg,#05121f1a 40%,#05121f 98%)}
-.ab-dis{grid-template-columns:minmax(0,1fr)}.ab-ph{height:52vw}
+.hx.full-bg.flip{min-height:0;padding-top:52vw;padding-bottom:44px}.flip .ht{width:100%}
+.flip .scene{inset:0 0 auto;height:64vw;-webkit-mask-image:linear-gradient(#000 45%,#0000);mask-image:linear-gradient(#000 45%,#0000)}
+.ab-dis{grid-template-columns:minmax(0,1fr)}.ab-dis :is(.ab-pan,.ab-ph){grid-area:auto}.ab-ph{height:56vw}.ab-pan .ab-std div{width:38%}
 }
 @media(max-width:760px){
-#main .flip h1{text-align:center}.flip .acts{gap:8px}.ab-m .ab-pan{grid-template-columns:minmax(0,1fr)}
-.ab-ph{height:52vw;gap:10px;border-radius:0}#main .ab-ph .sk:nth-child(n){margin:0;transform:none;border-radius:var(--r)}.ab-ph .sk>img{inset:0;width:100%;transform:none}
+.hx.full-bg.flip{padding-top:300px;padding-bottom:30px}.flip .scene{height:380px}#main .flip h1{text-align:center;margin-bottom:8px}.hd{justify-content:center;margin:0}
+.ab-dis .ab-pan{flex-direction:column;align-items:stretch}.ab-pan .ab-std div{width:100%}#main .ab-dis .ab-std{display:block}
+.ab-ph{height:auto;aspect-ratio:1}
 }
-@media(max-height:500px) and (min-width:600px) and (max-width:1080px){.flip .ht{width:52%}.flip .scn .sk,.flip .scn:first-child .sk{inset:0 40% 0 0}.hx.full-bg.flip .scene::after{background:linear-gradient(270deg,#05121f 46%,#05121fb8 60%,#05121f33)}}
-@media(max-width:1080px) and (min-height:501px),(max-width:599px){.hx.full-bg.flip .scene::after{background:linear-gradient(180deg,#05121f1a 28%,#05121fb8 62%,#05121f 88%)}}
+@media(max-height:500px) and (min-width:600px) and (max-width:1080px){.hx.full-bg.flip{min-height:330px;padding-top:110px}.flip .ht{width:40%}.flip .scene{inset:0 34% 0 0;height:100%;-webkit-mask-image:linear-gradient(90deg,#000 58%,#0000);mask-image:linear-gradient(90deg,#000 58%,#0000)}#main .flip h1{text-align:left}.hd{justify-content:flex-start}}
