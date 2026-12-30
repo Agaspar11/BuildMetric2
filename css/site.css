@@ -1517,3 +1517,10 @@ footer .big:not(.go) .lm rect,footer .big:not(.go) .lw{opacity:0}
 @keyframes sq-run{0%,9%,100%{transform:none}4%{transform:translate(2.6px,-2.6px) scale(1.1) rotate(8deg)}}
 @keyframes sq-hop{45%{transform:translate(3px,-3px) scale(1.12) rotate(90deg)}100%{transform:rotate(90deg)}}
 @keyframes word{from{clip-path:inset(0 100% 0 0);transform:translateX(-10px)}to{clip-path:inset(0 -2% 0 0);transform:none}}
+
+/* Estimating Services on the homepage: Ink with the grid, same as the video section */
+.grow.grid{background:var(--ink);color:var(--white)}
+.grow.grid .lab::before{background:var(--aqua)}
+#main .grow.grid p:not(.lab){color:var(--onink)}
+.grow.grid li,.grow.grid li:last-child{border-color:#ffffff33!important}
+.grow.grid .gl{background:#16293a}.grow.grid .gl .on{fill:var(--aqua)}.grow.grid .gl .off{opacity:.22}
