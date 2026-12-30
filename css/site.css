@@ -1524,3 +1524,6 @@ footer .big:not(.go) .lm rect,footer .big:not(.go) .lw{opacity:0}
 #main .grow.grid p:not(.lab){color:var(--onink)}
 .grow.grid li,.grow.grid li:last-child{border-color:#ffffff33!important}
 .grow.grid .gl{background:#16293a}.grow.grid .gl .on{fill:var(--aqua)}.grow.grid .gl .off{opacity:.22}
+
+/* Client reviews: every card white, on all pages */
+#main .says .rail>li{background:var(--white);color:var(--ink);box-shadow:none}
