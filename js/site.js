@@ -12,6 +12,15 @@ sb.onclick=()=>drop(!sub.classList.contains('open'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){drop(false);menu(false)}});
 document.addEventListener('click',e=>{const a=e.target.closest('#nav a');if(a||!sub.contains(e.target))drop(false);if(a)menu(false)});
 
+// Header: slides away once the footer reaches it, and comes back on the way up
+const bar=$('.top'),end=$('footer');
+const clear=()=>root.classList.toggle('away',end.getBoundingClientRect().top<bar.offsetHeight+40);
+addEventListener('scroll',clear,{passive:true});addEventListener('resize',clear);clear();
+
+// Footer logo builds itself when it comes on screen
+const big=$('footer .big');
+if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();big.classList.add('go')}},{threshold:.3});io.observe(big)}else big.classList.add('go');
+
 // Hero: each word brings up its photo. Stops for good once someone picks one.
 const words=$$('.wd button'),slides=$$('.scn');let at=0,timer;
 const show=i=>{at=i;words.forEach((w,j)=>w.setAttribute('aria-pressed',j===i));slides.forEach((s,j)=>s.classList.toggle('on',j===i))};
@@ -88,7 +97,7 @@ if(!calm&&'IntersectionObserver'in window){
   up:'main h2:not(.vh,li h2,.sv-pan h2,.ab-tri h2),.mega,.head .txt,.big1,.sub2,.grow li,.wy .qa,.faq .qa,.acc li,.clients li',
   card:'.pack,.cities li,.duo article,.six article,.who4 article,.four article,.guar ol>li,.steps li,.card,.inc li,.svc6 li,.case,.card2,.map,.posts article,.ig li,.form,.vid,.ab-tri article,.ab-two>*,.ab-pan,.bl article,.co-map>.d,.co-card,.sv-q li,.sv-posts article,.kt,.nd,.bt',
   wipe:'.mosaic .sk>img,.two .sk>img,.stick img,.wy>img,.faq .wrap img,.office>img,.grow .sk>img',
-  side:'.rail',ink:'.big',cells:'.gl,.cells'
+  side:'.rail',cells:'.gl,.cells'
  }))$$(sel).forEach(el=>{if(el.closest('.k')||(phone.matches&&el.closest('.mrail')))return;el.dataset.fx=fx;io.observe(el)});
 }
 
