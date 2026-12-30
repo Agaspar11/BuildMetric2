@@ -1473,3 +1473,47 @@ footer li>a{padding-block:var(--row)}
 @media(max-width:760px){.sv-pan{gap:28px}.sv-pan>div{flex:none}.sv-pan>div{align-self:auto}#main .sv-pan .gl{margin:0 auto 14px}}
 #main .rail.sv li h2:nth-child(n){font-size:clamp(25px,2vw,30px);line-height:1.08;margin-bottom:12px}
 @media(max-width:760px){#main .rail.sv li h2{width:100%;text-align:center}}
+
+/* ==================== Box layout: every photo and panel has straight sides ==================== */
+:root,:root:root{--sk:0deg}
+.sk,.sk>img{transform:none}.sk>img:nth-child(n){inset:0;width:100%}
+.scene:nth-child(n)::before{display:none}.hx:not(.full-bg) .scene::after{display:none}
+#main .mosaic .sk:nth-child(n){margin:0}#main .mosaic .sk>img:nth-child(n),#main .two .sk>img:nth-child(n){width:100%;inset:0}
+#main .two .sk:nth-child(n){margin:0;border-radius:var(--r)}
+.grow .pho .sk:nth-child(n){margin:0}.grow .pho .sk>img:nth-child(n){inset:0;width:100%}.grow .pho{border-radius:var(--R)}
+.ab-vid .vid:nth-child(n){clip-path:none}
+@media(min-width:1081px){.ab-tri{--c:0px}.ab-tri .b{clip-path:none;margin-inline:0}
+.full-bg .scn::after{background:linear-gradient(90deg,#05121f 34%,#05121ff2 39%,#05121fbf 44%,#05121f73 50%,#05121f2e 57%,#05121f00 66%)}}
+.rail.sv img:nth-child(n){clip-path:none;width:100%}
+
+@media(min-width:761px){#main .mosaic{grid-template-columns:repeat(4,minmax(0,1fr))}#main .two:nth-child(n){padding:0;border-radius:0}}
+@media(min-width:1081px){#main .ab-tri article.b h2:nth-child(n){padding-left:clamp(22px,2.6vw,40px)}}
+
+/* sideways cards on the homepage: same as Services */
+.bac h2{text-align:center;margin-inline:auto}.bac h2 .lab{justify-content:center}
+#main>.bac .rail{margin-top:var(--gap)!important}
+.rail.sv .gl{margin-bottom:22px;background:#16293a;color:var(--white)}.rail.sv .gl .off{opacity:.22}
+#main .rail.sv li h3{font-size:clamp(25px,2vw,30px);font-weight:800;letter-spacing:-.035em;line-height:1.08;margin-bottom:12px}
+.rail.sv img[src*=std-accurate]{object-position:88% 50%}
+@media(min-width:761px){.sv-sl .rail{--edge:max(calc(var(--in) + var(--gut)),calc((100vw - 1480px)/2 + var(--gut)))}.rail.sv div{padding-left:clamp(26px,2.8vw,42px)}}
+
+/* the header slides away as the footer arrives, so it never sits on top of it */
+.top{transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.away:not(.nav-open) .top:not(:has(:focus-visible)){transform:translateY(calc(-100% - 24px));opacity:0;pointer-events:none}
+
+/* ==================== Logo in motion ====================
+   The squares click into place along the arrow, the word follows, then a pulse runs up the arrow every few seconds. */
+.lg-a{display:block;overflow:visible}.lg-a :is(path,use){stroke:none}.logo .lg-a{width:196px;height:auto}.lg-a .a{fill:var(--aqua)}.lg-a .m{fill:var(--amber)}.lg-a .w{fill:currentColor}
+footer .lg-a{color:var(--white)}footer .big.lg-a{height:auto}
+@media(max-width:430px){.logo .lg-a{width:150px}}@media(max-width:360px){.logo .lg-a{width:112px}}
+@media(prefers-reduced-motion:no-preference){
+.lm rect{transform-box:fill-box;transform-origin:50% 50%}
+.logo .lm rect,footer .big.go .lm rect{animation:sq-in .55s calc(var(--n)*80ms) cubic-bezier(.3,1.5,.5,1) backwards,sq-run 7s calc(2.2s + var(--n)*110ms) ease-in-out infinite}
+.logo .lw,footer .big.go .lw{animation:word .7s .25s cubic-bezier(.2,.8,.2,1) backwards}
+footer .big:not(.go) .lm rect,footer .big:not(.go) .lw{opacity:0}
+.logo:is(:hover,:focus-visible) .lm rect{animation:sq-hop .6s calc(var(--n)*55ms) ease-in-out}
+}
+@keyframes sq-in{from{transform:translate(-14px,14px) scale(.2) rotate(-90deg);opacity:0}}
+@keyframes sq-run{0%,9%,100%{transform:none}4%{transform:translate(2.6px,-2.6px) scale(1.1) rotate(8deg)}}
+@keyframes sq-hop{45%{transform:translate(3px,-3px) scale(1.12) rotate(90deg)}100%{transform:rotate(90deg)}}
+@keyframes word{from{clip-path:inset(0 100% 0 0);transform:translateX(-10px)}to{clip-path:inset(0 -2% 0 0);transform:none}}
