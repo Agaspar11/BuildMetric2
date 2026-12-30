@@ -59,7 +59,7 @@ $$('.rail,.mrail').forEach(rail=>{
  const only=rail.classList.contains('mrail'),set=[...rail.children],n=set.length;let ctl=$('.ctl',rail.closest('section'));
  if(only){ctl=document.createElement('div');ctl.className='ctl mc';ctl.innerHTML=arrow('M13 8H3m4.5-4.5L3 8l4.5 4.5','Previous card')+arrow('M3 8h10M8.500 3.500 13 8l-4.500 4.500','Next card');rail.after(ctl)}
  const [prev,next]=$$('button',ctl);
- for(let c=Math.ceil(3000/(n*300));c>0;c--)set.forEach(li=>{const k=li.cloneNode(true);k.classList.add('k');k.setAttribute('aria-hidden','true');$$('a',k).forEach(a=>a.tabIndex=-1);rail.append(k)});
+ for(let c=Math.ceil(3000/(n*300));c>0;c--)set.forEach(li=>{const k=li.cloneNode(true);k.classList.add('k');k.setAttribute('aria-hidden','true');$$('a,button',k).forEach(a=>a.tabIndex=-1);rail.append(k)});
  rail.classList.toggle('pair',n<3);
  const live=()=>!only||phone.matches,step=()=>set[1].offsetLeft-set[0].offsetLeft,loop=()=>step()*n;
  const jump=x=>rail.scrollTo({left:x,behavior:'instant'});
@@ -86,7 +86,34 @@ $$('.rail,.mrail').forEach(rail=>{
  const face=()=>{b.setAttribute('aria-label',off?'Start moving':'Stop moving');b.innerHTML=`<svg viewBox="0 0 16 16"><path d="${off?'M5 3v10l8-5z':'M5.5 3.5v9M10.5 3.5v9'}"/></svg>`};
  b.onclick=()=>{off=!off;still=0;face()};face();prev.after(b);
  new IntersectionObserver(es=>{seen=es.at(-1).isIntersecting},{threshold:.35}).observe(rail);
- setInterval(()=>{if(live()&&seen&&!off&&!touch&&!document.hidden&&Date.now()>still&&!(mouse&&rail.matches(':hover'))&&!rail.matches(':focus-visible'))go(1)},4000);
+ setInterval(()=>{if(live()&&seen&&!off&&!rail.dataset.hold&&!touch&&!document.hidden&&Date.now()>still&&!(mouse&&rail.matches(':hover'))&&!rail.matches(':focus-visible'))go(1)},4000);
+});
+
+// Instagram reels: the ones on screen play silently. A click plays that reel from the start with sound and holds the carousel; a second click mutes it.
+$$('.igr').forEach(rail=>{
+ const reels=$$('.reel',rail);let loud=null,near=false,rest;
+ const vid=li=>{let v=$('video',li);if(!v){v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.preload='metadata';v.setAttribute('aria-hidden','true');v.tabIndex=-1;v.src=li.dataset.v;
+  v.addEventListener('playing',()=>li.classList.add('on'));
+  v.addEventListener('timeupdate',()=>[...$('.pg',li).children].forEach((c,i)=>c.classList.toggle('f',v.currentTime/v.duration*10>i)));
+  v.addEventListener('ended',()=>{quiet();v.currentTime=0;look()});
+  v.addEventListener('error',()=>{if(loud===li)quiet();li.classList.add('dead')});
+  $('img',li).after(v)}return v};
+ const face=(li,on)=>{li.classList.toggle('loud',on);$('.snd span',li).textContent=on?'Sound on':'Tap for sound';$('.snd',li).setAttribute('aria-label',on?'Sound on, mute this reel':'Tap for sound, play this reel')};
+ const quiet=()=>{if(!loud)return;const v=vid(loud);v.muted=true;v.loop=true;if(calm)v.pause();face(loud,false);loud=null;delete rail.dataset.hold};
+ const speak=(li,at)=>{quiet();loud=li;rail.dataset.hold='1';const v=vid(li);v.loop=false;v.muted=false;v.currentTime=at;face(li,true);$$('video').forEach(o=>{if(o!==v&&!o.muted)o.pause()});v.play().catch(()=>{if(loud===li)quiet()})};
+ const shown=li=>{const a=li.getBoundingClientRect(),b=rail.getBoundingClientRect();return Math.min(a.right,b.right)-Math.max(a.left,b.left)>a.width*.6};
+ const look=()=>{
+  const see=near&&!document.hidden?reels.filter(shown):[];
+  // the row loops: if the reel with sound jumped to its copy, the sound goes with it
+  if(loud&&!see.includes(loud)){const at=vid(loud).currentTime,t=see.find(l=>l.dataset.v===loud.dataset.v);t?speak(t,at):quiet()}
+  reels.forEach(li=>{if(see.includes(li)){if(calm)return;const v=vid(li);if(v.paused){const t=reels.find(o=>o!==li&&o.dataset.v===li.dataset.v&&$('video',o)&&!$('video',o).paused);if(t)v.currentTime=$('video',t).currentTime;v.play().catch(()=>{})}}
+   else{const v=$('video',li);if(v&&!v.paused)v.pause()}})};
+ reels.forEach(li=>{const g=document.createElement('div');g.className='pg';g.innerHTML='<i></i>'.repeat(10);li.append(g);face(li,false);
+  $('.snd',li).onclick=()=>{if(li.classList.contains('dead')){location.href=$('.out',li).href;return}li===loud?quiet():speak(li,0)}});
+ rail.addEventListener('scroll',()=>{clearTimeout(rest);rest=setTimeout(look,230)},{passive:true});
+ document.addEventListener('visibilitychange',look);
+ document.addEventListener('play',e=>{if(loud&&!e.target.muted&&!rail.contains(e.target))quiet()},true);
+ if('IntersectionObserver'in window)new IntersectionObserver(es=>{near=es.at(-1).isIntersecting;look()},{threshold:.3}).observe(rail);else{near=true;look()}
 });
 
 // Motion: each kind of element gets its own move, played the moment it comes on screen
@@ -95,7 +122,7 @@ if(!calm&&'IntersectionObserver'in window){
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){io.unobserve(e.target);e.target.classList.add('seen')}}),{rootMargin:'0px 0px -4% 0px'});
  for(const [fx,sel] of Object.entries({
   up:'main h2:not(.vh,li h2,.sv-pan h2,.ab-tri h2),.mega,.head .txt,.big1,.sub2,.grow li,.wy .qa,.faq .qa,.acc li,.clients li',
-  card:'.pack,.cities li,.duo article,.six article,.who4 article,.four article,.guar ol>li,.steps li,.card,.inc li,.svc6 li,.case,.card2,.map,.posts article,.ig li,.form,.vid,.ab-tri article,.ab-two>*,.ab-pan,.bl article,.co-map>.d,.co-card,.sv-q li,.sv-posts article,.kt,.nd,.bt',
+  card:'.pack,.cities li,.duo article,.six article,.who4 article,.four article,.guar ol>li,.steps li,.card,.inc li,.svc6 li,.case,.card2,.map,.posts article,.form,.vid,.ab-tri article,.ab-two>*,.ab-pan,.bl article,.co-map>.d,.co-card,.sv-q li,.sv-posts article,.kt,.nd,.bt',
   wipe:'.mosaic .sk>img,.two .sk>img,.stick img,.wy>img,.faq .wrap img,.office>img,.grow .sk>img',
   side:'.rail',cells:'.gl,.cells'
  }))$$(sel).forEach(el=>{if(el.closest('.k')||(phone.matches&&el.closest('.mrail')))return;el.dataset.fx=fx;io.observe(el)});
